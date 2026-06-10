@@ -1,0 +1,18 @@
+*.usd filter=lfs diff=lfs merge=lfs -text
+*.usda filter=lfs diff=lfs merge=lfs -text
+*.psd filter=lfs diff=lfs merge=lfs -text
+*.hdr filter=lfs diff=lfs merge=lfs -text
+*.dae filter=lfs diff=lfs merge=lfs -text
+*.mtl filter=lfs diff=lfs merge=lfs -text
+*.obj filter=lfs diff=lfs merge=lfs -text
+*.gif filter=lfs diff=lfs merge=lfs -text
+*.mp4 filter=lfs diff=lfs merge=lfs -text
+*.pt filter=lfs diff=lfs merge=lfs -text
+*.jit filter=lfs diff=lfs merge=lfs -text
+*.hdf5 filter=lfs diff=lfs merge=lfs -text
+*.bat text eol=crlf
+.venv/lib/python3.12/site-packages/tensorflow/libtensorflow_cc.so.2 filter=lfs diff=lfs merge=lfs -text
+.pinocchio-build/bindings/python/CMakeFiles/pinocchio_pywrap_default.dir/cmake_pch.hxx.gch filter=lfs diff=lfs merge=lfs -text
+.pinocchio-build/bindings/python/CMakeFiles/pinocchio_pywrap_casadi.dir/cmake_pch.hxx.gch filter=lfs diff=lfs merge=lfs -text
+unitree_rl_mjlab-main.zip filter=lfs diff=lfs merge=lfs -text
+unitree_sim_isaaclab-main/assets/objects/PackingTable.zip filter=lfs diff=lfs merge=lfs -text

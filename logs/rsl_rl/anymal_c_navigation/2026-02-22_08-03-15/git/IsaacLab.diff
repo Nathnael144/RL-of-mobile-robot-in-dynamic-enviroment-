@@ -1,0 +1,47 @@
+--- git status ---
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   isaaclab.sh
+	modified:   scripts/reinforcement_learning/rsl_rl/train.py
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/isaaclab.sh b/isaaclab.sh
+index 00008d6ec82..ce67750f1df 100755
+--- a/isaaclab.sh
++++ b/isaaclab.sh
+@@ -12,8 +12,8 @@
+ # Exits if error occurs
+ set -e
+ 
+-# Set tab-spaces
+-tabs 4
++# Set tab-spaces (skip in dumb terminals, e.g. Cursor IDE)
++tabs 4 2>/dev/null || true
+ 
+ # get source directory
+ export ISAACLAB_PATH="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+diff --git a/scripts/reinforcement_learning/rsl_rl/train.py b/scripts/reinforcement_learning/rsl_rl/train.py
+index 0cce12d7eba..dd4e80c213b 100644
+--- a/scripts/reinforcement_learning/rsl_rl/train.py
++++ b/scripts/reinforcement_learning/rsl_rl/train.py
+@@ -18,7 +18,12 @@ import cli_args  # isort: skip
+ # add argparse arguments
+ parser = argparse.ArgumentParser(description="Train an RL agent with RSL-RL.")
+ parser.add_argument("--video", action="store_true", default=False, help="Record videos during training.")
+-parser.add_argument("--video_length", type=int, default=200, help="Length of the recorded video (in steps).")
++parser.add_argument(
++    "--video_length",
++    type=int,
++    default=200,
++    help="Length of the recorded video (in steps). Use 1800 for ~1 minute at 30 fps.",
++)
+ parser.add_argument("--video_interval", type=int, default=2000, help="Interval between video recordings (in steps).")
+ parser.add_argument("--num_envs", type=int, default=None, help="Number of environments to simulate.")
+ parser.add_argument("--task", type=str, default=None, help="Name of the task.")

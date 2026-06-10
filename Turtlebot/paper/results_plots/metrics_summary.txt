@@ -1,0 +1,5 @@
+Evaluation metrics estimated from the mean of the last 200 logged steps.
+Success rate (%): 64.79
+Collision rate (%): 34.65
+Average episode return: 0.893
+Goal distance progress (mm/step): 0.385

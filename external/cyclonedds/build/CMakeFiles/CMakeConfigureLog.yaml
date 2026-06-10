@@ -1,0 +1,1044 @@
+
+---
+events:
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineSystem.cmake:233 (message)"
+      - "CMakeLists.txt:13 (project)"
+    message: |
+      The system is: Linux - 6.17.0-1008-nvidia - aarch64
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:17 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerId.cmake:64 (__determine_compiler_id_test)"
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCCompiler.cmake:123 (CMAKE_DETERMINE_COMPILER_ID)"
+      - "CMakeLists.txt:13 (project)"
+    message: |
+      Compiling the C compiler identification source file "CMakeCCompilerId.c" succeeded.
+      Compiler: /usr/bin/cc 
+      Build flags: 
+      Id flags:  
+      
+      The output was:
+      0
+      
+      
+      Compilation of the C compiler identification source "CMakeCCompilerId.c" produced "a.out"
+      
+      The C compiler identification is GNU, found in:
+        /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/3.28.3/CompilerIdC/a.out
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:57 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:13 (project)"
+    checks:
+      - "Detecting C compiler ABI info"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-7NuVwi"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-7NuVwi"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+    buildResult:
+      variable: "CMAKE_C_ABI_COMPILED"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-7NuVwi'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5ee5c/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_5ee5c.dir/build.make CMakeFiles/cmTC_5ee5c.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-7NuVwi'
+        Building C object CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o
+        /usr/bin/cc   -v -o CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/cc
+        OFFLOAD_TARGET_NAMES=nvptx-none
+        OFFLOAD_TARGET_DEFAULT=1
+        Target: aarch64-linux-gnu
+        Configured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04.1' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c,ada,c++,go,d,fortran,objc,obj-c++,m2 --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --program-prefix=aarch64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-libquadmath --disable-libquadmath-support --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch --enable-fix-cortex-a53-843419 --disable-werror --enable-offload-targets=nvptx-none=/build/gcc-13-f9pAEi/gcc-13-13.3.0/debian/tmp-nvptx/usr --enable-offload-defaulted --without-cuda-driver --enable-checking=release --build=aarch64-linux-gnu --host=aarch64-linux-gnu --target=aarch64-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-serialization=4
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5ee5c.dir/'
+         /usr/libexec/gcc/aarch64-linux-gnu/13/cc1 -quiet -v -imultiarch aarch64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_5ee5c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccJIw2cu.s
+        GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (aarch64-linux-gnu)
+        	compiled by GNU C version 13.3.0, GMP version 6.3.0, MPFR version 4.2.1, MPC version 1.3.1, isl version isl-0.26-GMP
+        
+        GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072
+        ignoring nonexistent directory "/usr/local/include/aarch64-linux-gnu"
+        ignoring nonexistent directory "/usr/lib/gcc/aarch64-linux-gnu/13/include-fixed/aarch64-linux-gnu"
+        ignoring nonexistent directory "/usr/lib/gcc/aarch64-linux-gnu/13/include-fixed"
+        ignoring nonexistent directory "/usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/include"
+        #include "..." search starts here:
+        #include <...> search starts here:
+         /usr/lib/gcc/aarch64-linux-gnu/13/include
+         /usr/local/include
+         /usr/include/aarch64-linux-gnu
+         /usr/include
+        End of search list.
+        Compiler executable checksum: af3ce90fa71916e7a8489f94b60f417c
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5ee5c.dir/'
+         as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o /tmp/ccJIw2cu.s
+        GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42
+        COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/
+        LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.'
+        Linking C executable cmTC_5ee5c
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5ee5c.dir/link.txt --verbose=1
+        /usr/bin/cc  -v CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o -o cmTC_5ee5c 
+        Using built-in specs.
+        COLLECT_GCC=/usr/bin/cc
+        COLLECT_LTO_WRAPPER=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper
+        OFFLOAD_TARGET_NAMES=nvptx-none
+        OFFLOAD_TARGET_DEFAULT=1
+        Target: aarch64-linux-gnu
+        Configured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04.1' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c,ada,c++,go,d,fortran,objc,obj-c++,m2 --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --program-prefix=aarch64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-libquadmath --disable-libquadmath-support --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch --enable-fix-cortex-a53-843419 --disable-werror --enable-offload-targets=nvptx-none=/build/gcc-13-f9pAEi/gcc-13-13.3.0/debian/tmp-nvptx/usr --enable-offload-defaulted --without-cuda-driver --enable-checking=release --build=aarch64-linux-gnu --host=aarch64-linux-gnu --target=aarch64-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-serialization=4
+        Thread model: posix
+        Supported LTO compression algorithms: zlib zstd
+        gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) 
+        COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/
+        LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_5ee5c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_5ee5c.'
+         /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc4b3kJd.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_5ee5c /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o
+        COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_5ee5c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_5ee5c.'
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-7NuVwi'
+        
+      exitCode: 0
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:127 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:13 (project)"
+    message: |
+      Parsed C implicit include dir info: rv=done
+        found start of include info
+        found start of implicit include info
+          add: [/usr/lib/gcc/aarch64-linux-gnu/13/include]
+          add: [/usr/local/include]
+          add: [/usr/include/aarch64-linux-gnu]
+          add: [/usr/include]
+        end of search list found
+        collapse include dir [/usr/lib/gcc/aarch64-linux-gnu/13/include] ==> [/usr/lib/gcc/aarch64-linux-gnu/13/include]
+        collapse include dir [/usr/local/include] ==> [/usr/local/include]
+        collapse include dir [/usr/include/aarch64-linux-gnu] ==> [/usr/include/aarch64-linux-gnu]
+        collapse include dir [/usr/include] ==> [/usr/include]
+        implicit include dirs: [/usr/lib/gcc/aarch64-linux-gnu/13/include;/usr/local/include;/usr/include/aarch64-linux-gnu;/usr/include]
+      
+      
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CMakeDetermineCompilerABI.cmake:159 (message)"
+      - "/usr/share/cmake-3.28/Modules/CMakeTestCCompiler.cmake:26 (CMAKE_DETERMINE_COMPILER_ABI)"
+      - "CMakeLists.txt:13 (project)"
+    message: |
+      Parsed C implicit link information:
+        link line regex: [^( *|.*[/\\])(ld|CMAKE_LINK_STARTFILE-NOTFOUND|([^/\\]+-)?ld|collect2)[^/\\]*( |$)]
+        ignore line: [Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-7NuVwi']
+        ignore line: []
+        ignore line: [Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5ee5c/fast]
+        ignore line: [/usr/bin/gmake  -f CMakeFiles/cmTC_5ee5c.dir/build.make CMakeFiles/cmTC_5ee5c.dir/build]
+        ignore line: [gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-7NuVwi']
+        ignore line: [Building C object CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o]
+        ignore line: [/usr/bin/cc   -v -o CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o -c /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/cc]
+        ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
+        ignore line: [OFFLOAD_TARGET_DEFAULT=1]
+        ignore line: [Target: aarch64-linux-gnu]
+        ignore line: [Configured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04.1' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c ada c++ go d fortran objc obj-c++ m2 --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --program-prefix=aarch64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-libquadmath --disable-libquadmath-support --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch --enable-fix-cortex-a53-843419 --disable-werror --enable-offload-targets=nvptx-none=/build/gcc-13-f9pAEi/gcc-13-13.3.0/debian/tmp-nvptx/usr --enable-offload-defaulted --without-cuda-driver --enable-checking=release --build=aarch64-linux-gnu --host=aarch64-linux-gnu --target=aarch64-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-serialization=4]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5ee5c.dir/']
+        ignore line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/cc1 -quiet -v -imultiarch aarch64-linux-gnu /usr/share/cmake-3.28/Modules/CMakeCCompilerABI.c -quiet -dumpdir CMakeFiles/cmTC_5ee5c.dir/ -dumpbase CMakeCCompilerABI.c.c -dumpbase-ext .c -mlittle-endian -mabi=lp64 -version -fasynchronous-unwind-tables -fstack-protector-strong -Wformat -Wformat-security -fstack-clash-protection -o /tmp/ccJIw2cu.s]
+        ignore line: [GNU C17 (Ubuntu 13.3.0-6ubuntu2~24.04.1) version 13.3.0 (aarch64-linux-gnu)]
+        ignore line: [	compiled by GNU C version 13.3.0  GMP version 6.3.0  MPFR version 4.2.1  MPC version 1.3.1  isl version isl-0.26-GMP]
+        ignore line: []
+        ignore line: [GGC heuristics: --param ggc-min-expand=100 --param ggc-min-heapsize=131072]
+        ignore line: [ignoring nonexistent directory "/usr/local/include/aarch64-linux-gnu"]
+        ignore line: [ignoring nonexistent directory "/usr/lib/gcc/aarch64-linux-gnu/13/include-fixed/aarch64-linux-gnu"]
+        ignore line: [ignoring nonexistent directory "/usr/lib/gcc/aarch64-linux-gnu/13/include-fixed"]
+        ignore line: [ignoring nonexistent directory "/usr/lib/gcc/aarch64-linux-gnu/13/../../../../aarch64-linux-gnu/include"]
+        ignore line: [#include "..." search starts here:]
+        ignore line: [#include <...> search starts here:]
+        ignore line: [ /usr/lib/gcc/aarch64-linux-gnu/13/include]
+        ignore line: [ /usr/local/include]
+        ignore line: [ /usr/include/aarch64-linux-gnu]
+        ignore line: [ /usr/include]
+        ignore line: [End of search list.]
+        ignore line: [Compiler executable checksum: af3ce90fa71916e7a8489f94b60f417c]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5ee5c.dir/']
+        ignore line: [ as -v -EL -mabi=lp64 -o CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o /tmp/ccJIw2cu.s]
+        ignore line: [GNU assembler version 2.42 (aarch64-linux-gnu) using BFD version (GNU Binutils for Ubuntu) 2.42]
+        ignore line: [COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/]
+        ignore line: [LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o' '-c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.']
+        ignore line: [Linking C executable cmTC_5ee5c]
+        ignore line: [/usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5ee5c.dir/link.txt --verbose=1]
+        ignore line: [/usr/bin/cc  -v CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o -o cmTC_5ee5c ]
+        ignore line: [Using built-in specs.]
+        ignore line: [COLLECT_GCC=/usr/bin/cc]
+        ignore line: [COLLECT_LTO_WRAPPER=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper]
+        ignore line: [OFFLOAD_TARGET_NAMES=nvptx-none]
+        ignore line: [OFFLOAD_TARGET_DEFAULT=1]
+        ignore line: [Target: aarch64-linux-gnu]
+        ignore line: [Configured with: ../src/configure -v --with-pkgversion='Ubuntu 13.3.0-6ubuntu2~24.04.1' --with-bugurl=file:///usr/share/doc/gcc-13/README.Bugs --enable-languages=c ada c++ go d fortran objc obj-c++ m2 --prefix=/usr --with-gcc-major-version-only --program-suffix=-13 --program-prefix=aarch64-linux-gnu- --enable-shared --enable-linker-build-id --libexecdir=/usr/libexec --without-included-gettext --enable-threads=posix --libdir=/usr/lib --enable-nls --enable-bootstrap --enable-clocale=gnu --enable-libstdcxx-debug --enable-libstdcxx-time=yes --with-default-libstdcxx-abi=new --enable-libstdcxx-backtrace --enable-gnu-unique-object --disable-libquadmath --disable-libquadmath-support --enable-plugin --enable-default-pie --with-system-zlib --enable-libphobos-checking=release --with-target-system-zlib=auto --enable-objc-gc=auto --enable-multiarch --enable-fix-cortex-a53-843419 --disable-werror --enable-offload-targets=nvptx-none=/build/gcc-13-f9pAEi/gcc-13-13.3.0/debian/tmp-nvptx/usr --enable-offload-defaulted --without-cuda-driver --enable-checking=release --build=aarch64-linux-gnu --host=aarch64-linux-gnu --target=aarch64-linux-gnu --with-build-config=bootstrap-lto-lean --enable-link-serialization=4]
+        ignore line: [Thread model: posix]
+        ignore line: [Supported LTO compression algorithms: zlib zstd]
+        ignore line: [gcc version 13.3.0 (Ubuntu 13.3.0-6ubuntu2~24.04.1) ]
+        ignore line: [COMPILER_PATH=/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/13/:/usr/libexec/gcc/aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/]
+        ignore line: [LIBRARY_PATH=/usr/lib/gcc/aarch64-linux-gnu/13/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib/:/lib/aarch64-linux-gnu/:/lib/../lib/:/usr/lib/aarch64-linux-gnu/:/usr/lib/../lib/:/usr/lib/gcc/aarch64-linux-gnu/13/../../../:/lib/:/usr/lib/]
+        ignore line: [COLLECT_GCC_OPTIONS='-v' '-o' 'cmTC_5ee5c' '-mlittle-endian' '-mabi=lp64' '-dumpdir' 'cmTC_5ee5c.']
+        link line: [ /usr/libexec/gcc/aarch64-linux-gnu/13/collect2 -plugin /usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so -plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper -plugin-opt=-fresolution=/tmp/cc4b3kJd.res -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s -plugin-opt=-pass-through=-lc -plugin-opt=-pass-through=-lgcc -plugin-opt=-pass-through=-lgcc_s --build-id --eh-frame-hdr --hash-style=gnu --as-needed -dynamic-linker /lib/ld-linux-aarch64.so.1 -X -EL -maarch64linux --fix-cortex-a53-843419 -pie -z now -z relro -o cmTC_5ee5c /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o /usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o -L/usr/lib/gcc/aarch64-linux-gnu/13 -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu -L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib -L/lib/aarch64-linux-gnu -L/lib/../lib -L/usr/lib/aarch64-linux-gnu -L/usr/lib/../lib -L/usr/lib/gcc/aarch64-linux-gnu/13/../../.. CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o -lgcc --push-state --as-needed -lgcc_s --pop-state -lc -lgcc --push-state --as-needed -lgcc_s --pop-state /usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o /usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o]
+          arg [/usr/libexec/gcc/aarch64-linux-gnu/13/collect2] ==> ignore
+          arg [-plugin] ==> ignore
+          arg [/usr/libexec/gcc/aarch64-linux-gnu/13/liblto_plugin.so] ==> ignore
+          arg [-plugin-opt=/usr/libexec/gcc/aarch64-linux-gnu/13/lto-wrapper] ==> ignore
+          arg [-plugin-opt=-fresolution=/tmp/cc4b3kJd.res] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [-plugin-opt=-pass-through=-lc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc] ==> ignore
+          arg [-plugin-opt=-pass-through=-lgcc_s] ==> ignore
+          arg [--build-id] ==> ignore
+          arg [--eh-frame-hdr] ==> ignore
+          arg [--hash-style=gnu] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-dynamic-linker] ==> ignore
+          arg [/lib/ld-linux-aarch64.so.1] ==> ignore
+          arg [-X] ==> ignore
+          arg [-EL] ==> ignore
+          arg [-maarch64linux] ==> ignore
+          arg [--fix-cortex-a53-843419] ==> ignore
+          arg [-pie] ==> ignore
+          arg [-znow] ==> ignore
+          arg [-zrelro] ==> ignore
+          arg [-o] ==> ignore
+          arg [cmTC_5ee5c] ==> ignore
+          arg [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o]
+          arg [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o]
+          arg [/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o]
+          arg [-L/usr/lib/gcc/aarch64-linux-gnu/13] ==> dir [/usr/lib/gcc/aarch64-linux-gnu/13]
+          arg [-L/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu] ==> dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu]
+          arg [-L/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib] ==> dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib]
+          arg [-L/lib/aarch64-linux-gnu] ==> dir [/lib/aarch64-linux-gnu]
+          arg [-L/lib/../lib] ==> dir [/lib/../lib]
+          arg [-L/usr/lib/aarch64-linux-gnu] ==> dir [/usr/lib/aarch64-linux-gnu]
+          arg [-L/usr/lib/../lib] ==> dir [/usr/lib/../lib]
+          arg [-L/usr/lib/gcc/aarch64-linux-gnu/13/../../..] ==> dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../..]
+          arg [CMakeFiles/cmTC_5ee5c.dir/CMakeCCompilerABI.c.o] ==> ignore
+          arg [-lgcc] ==> lib [gcc]
+          arg [--push-state] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--pop-state] ==> ignore
+          arg [-lc] ==> lib [c]
+          arg [-lgcc] ==> lib [gcc]
+          arg [--push-state] ==> ignore
+          arg [--as-needed] ==> ignore
+          arg [-lgcc_s] ==> lib [gcc_s]
+          arg [--pop-state] ==> ignore
+          arg [/usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o]
+          arg [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o] ==> obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o]
+        collapse obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/Scrt1.o] ==> [/usr/lib/aarch64-linux-gnu/Scrt1.o]
+        collapse obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crti.o] ==> [/usr/lib/aarch64-linux-gnu/crti.o]
+        collapse obj [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu/crtn.o] ==> [/usr/lib/aarch64-linux-gnu/crtn.o]
+        collapse library dir [/usr/lib/gcc/aarch64-linux-gnu/13] ==> [/usr/lib/gcc/aarch64-linux-gnu/13]
+        collapse library dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../../aarch64-linux-gnu] ==> [/usr/lib/aarch64-linux-gnu]
+        collapse library dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../../../lib] ==> [/usr/lib]
+        collapse library dir [/lib/aarch64-linux-gnu] ==> [/lib/aarch64-linux-gnu]
+        collapse library dir [/lib/../lib] ==> [/lib]
+        collapse library dir [/usr/lib/aarch64-linux-gnu] ==> [/usr/lib/aarch64-linux-gnu]
+        collapse library dir [/usr/lib/../lib] ==> [/usr/lib]
+        collapse library dir [/usr/lib/gcc/aarch64-linux-gnu/13/../../..] ==> [/usr/lib]
+        implicit libs: [gcc;gcc_s;c;gcc;gcc_s]
+        implicit objs: [/usr/lib/aarch64-linux-gnu/Scrt1.o;/usr/lib/aarch64-linux-gnu/crti.o;/usr/lib/gcc/aarch64-linux-gnu/13/crtbeginS.o;/usr/lib/gcc/aarch64-linux-gnu/13/crtendS.o;/usr/lib/aarch64-linux-gnu/crtn.o]
+        implicit dirs: [/usr/lib/gcc/aarch64-linux-gnu/13;/usr/lib/aarch64-linux-gnu;/usr/lib;/lib/aarch64-linux-gnu;/lib]
+        implicit fwks: []
+      
+      
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "compat/CMakeLists.txt:3 (check_include_file)"
+    checks:
+      - "Looking for getopt.h"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-VkR98M"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-VkR98M"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "HAVE_GETOPT_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-VkR98M'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e158d/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e158d.dir/build.make CMakeFiles/cmTC_e158d.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-VkR98M'
+        Building C object CMakeFiles/cmTC_e158d.dir/CheckIncludeFile.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_e158d.dir/CheckIncludeFile.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-VkR98M/CheckIncludeFile.c
+        Linking C executable cmTC_e158d
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e158d.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_e158d.dir/CheckIncludeFile.c.o -o cmTC_e158d 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-VkR98M'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "src/tools/idlpp/CMakeLists.txt:106 (check_include_file)"
+    checks:
+      - "Looking for stdint.h"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-KAVPPA"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-KAVPPA"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "idlpp_have_stdint_h"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-KAVPPA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_29e39/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_29e39.dir/build.make CMakeFiles/cmTC_29e39.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-KAVPPA'
+        Building C object CMakeFiles/cmTC_29e39.dir/CheckIncludeFile.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_29e39.dir/CheckIncludeFile.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-KAVPPA/CheckIncludeFile.c
+        Linking C executable cmTC_29e39
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_29e39.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_29e39.dir/CheckIncludeFile.c.o -o cmTC_29e39 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-KAVPPA'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "src/tools/idlpp/CMakeLists.txt:107 (check_include_file)"
+    checks:
+      - "Looking for inttypes.h"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-V7SVwQ"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-V7SVwQ"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "idlpp_have_inttypes_h"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-V7SVwQ'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_28741/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_28741.dir/build.make CMakeFiles/cmTC_28741.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-V7SVwQ'
+        Building C object CMakeFiles/cmTC_28741.dir/CheckIncludeFile.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_28741.dir/CheckIncludeFile.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-V7SVwQ/CheckIncludeFile.c
+        Linking C executable cmTC_28741
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_28741.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_28741.dir/CheckIncludeFile.c.o -o cmTC_28741 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-V7SVwQ'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:250 (check_include_file)"
+      - "src/tools/idlpp/CMakeLists.txt:42 (check_type_size)"
+      - "src/tools/idlpp/CMakeLists.txt:108 (have_type)"
+    checks:
+      - "Looking for sys/types.h"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-AZFNwQ"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-AZFNwQ"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "HAVE_SYS_TYPES_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-AZFNwQ'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_f650f/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_f650f.dir/build.make CMakeFiles/cmTC_f650f.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-AZFNwQ'
+        Building C object CMakeFiles/cmTC_f650f.dir/CheckIncludeFile.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_f650f.dir/CheckIncludeFile.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-AZFNwQ/CheckIncludeFile.c
+        Linking C executable cmTC_f650f
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f650f.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_f650f.dir/CheckIncludeFile.c.o -o cmTC_f650f 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-AZFNwQ'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:251 (check_include_file)"
+      - "src/tools/idlpp/CMakeLists.txt:42 (check_type_size)"
+      - "src/tools/idlpp/CMakeLists.txt:108 (have_type)"
+    checks:
+      - "Looking for stdint.h"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nUSmCu"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nUSmCu"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "HAVE_STDINT_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nUSmCu'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_ad563/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_ad563.dir/build.make CMakeFiles/cmTC_ad563.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nUSmCu'
+        Building C object CMakeFiles/cmTC_ad563.dir/CheckIncludeFile.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_ad563.dir/CheckIncludeFile.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nUSmCu/CheckIncludeFile.c
+        Linking C executable cmTC_ad563
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_ad563.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_ad563.dir/CheckIncludeFile.c.o -o cmTC_ad563 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nUSmCu'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIncludeFile.cmake:90 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:252 (check_include_file)"
+      - "src/tools/idlpp/CMakeLists.txt:42 (check_type_size)"
+      - "src/tools/idlpp/CMakeLists.txt:108 (have_type)"
+    checks:
+      - "Looking for stddef.h"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nXOH2n"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nXOH2n"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "HAVE_STDDEF_H"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nXOH2n'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_f1684/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_f1684.dir/build.make CMakeFiles/cmTC_f1684.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nXOH2n'
+        Building C object CMakeFiles/cmTC_f1684.dir/CheckIncludeFile.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_f1684.dir/CheckIncludeFile.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nXOH2n/CheckIncludeFile.c
+        Linking C executable cmTC_f1684
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_f1684.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_f1684.dir/CheckIncludeFile.c.o -o cmTC_f1684 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-nXOH2n'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "src/tools/idlpp/CMakeLists.txt:42 (check_type_size)"
+      - "src/tools/idlpp/CMakeLists.txt:108 (have_type)"
+    checks:
+      - "Check size of intmax_t"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-auPO4e"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-auPO4e"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "HAVE__size"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-auPO4e'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_d25fa/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_d25fa.dir/build.make CMakeFiles/cmTC_d25fa.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-auPO4e'
+        Building C object CMakeFiles/cmTC_d25fa.dir/_size.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_d25fa.dir/_size.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-auPO4e/_size.c
+        Linking C executable cmTC_d25fa
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_d25fa.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_d25fa.dir/_size.c.o -o cmTC_d25fa 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-auPO4e'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/tools/idlpp/CMakeLists.txt:51 (check_symbol_exists)"
+      - "src/tools/idlpp/CMakeLists.txt:110 (have_symbol)"
+    checks:
+      - "Looking for stpcpy"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-HwUjii"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-HwUjii"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "idlpp_have_stpcpy"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-HwUjii'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5f433/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_5f433.dir/build.make CMakeFiles/cmTC_5f433.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-HwUjii'
+        Building C object CMakeFiles/cmTC_5f433.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_5f433.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-HwUjii/CheckSymbolExists.c
+        Linking C executable cmTC_5f433
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5f433.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_5f433.dir/CheckSymbolExists.c.o -o cmTC_5f433 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-HwUjii'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/tools/idlpp/CMakeLists.txt:51 (check_symbol_exists)"
+      - "src/tools/idlpp/CMakeLists.txt:111 (have_symbol)"
+    checks:
+      - "Looking for strlcpy"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-OeNMS8"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-OeNMS8"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "idlpp_have_strlcpy"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-OeNMS8'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1cbe7/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1cbe7.dir/build.make CMakeFiles/cmTC_1cbe7.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-OeNMS8'
+        Building C object CMakeFiles/cmTC_1cbe7.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_1cbe7.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-OeNMS8/CheckSymbolExists.c
+        Linking C executable cmTC_1cbe7
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1cbe7.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_1cbe7.dir/CheckSymbolExists.c.o -o cmTC_1cbe7 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-OeNMS8'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/tools/idlpp/CMakeLists.txt:51 (check_symbol_exists)"
+      - "src/tools/idlpp/CMakeLists.txt:112 (have_symbol)"
+    checks:
+      - "Looking for strlcat"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-wPRLWp"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-wPRLWp"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "idlpp_have_strlcat"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-wPRLWp'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1439a/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1439a.dir/build.make CMakeFiles/cmTC_1439a.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-wPRLWp'
+        Building C object CMakeFiles/cmTC_1439a.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_1439a.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-wPRLWp/CheckSymbolExists.c
+        Linking C executable cmTC_1439a
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1439a.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_1439a.dir/CheckSymbolExists.c.o -o cmTC_1439a 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-wPRLWp'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCompilerFlag.cmake:52 (cmake_check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:242 (check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:419 (_test_compiler_hidden_visibility)"
+      - "cmake/Modules/GenerateExportHeader.cmake:73 (_GENERATE_EXPORT_HEADER)"
+      - "src/tools/idlpp/CMakeLists.txt:155 (generate_export_header)"
+    checks:
+      - "Performing Test COMPILER_HAS_HIDDEN_VISIBILITY"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoafwf"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoafwf"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "COMPILER_HAS_HIDDEN_VISIBILITY"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoafwf'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_119fc/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_119fc.dir/build.make CMakeFiles/cmTC_119fc.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoafwf'
+        Building C object CMakeFiles/cmTC_119fc.dir/src.c.o
+        /usr/bin/cc -DCOMPILER_HAS_HIDDEN_VISIBILITY  -std=gnu99   -fvisibility=hidden -o CMakeFiles/cmTC_119fc.dir/src.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoafwf/src.c
+        Linking C executable cmTC_119fc
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_119fc.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_119fc.dir/src.c.o -o cmTC_119fc 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoafwf'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckCompilerFlag.cmake:18 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/CheckCompilerFlag.cmake:52 (cmake_check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:243 (check_compiler_flag)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:419 (_test_compiler_hidden_visibility)"
+      - "cmake/Modules/GenerateExportHeader.cmake:73 (_GENERATE_EXPORT_HEADER)"
+      - "src/tools/idlpp/CMakeLists.txt:155 (generate_export_header)"
+    checks:
+      - "Performing Test COMPILER_HAS_HIDDEN_INLINE_VISIBILITY"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-ZkFkzD"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-ZkFkzD"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "COMPILER_HAS_HIDDEN_INLINE_VISIBILITY"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-ZkFkzD'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_36629/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_36629.dir/build.make CMakeFiles/cmTC_36629.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-ZkFkzD'
+        Building C object CMakeFiles/cmTC_36629.dir/src.c.o
+        /usr/bin/cc -DCOMPILER_HAS_HIDDEN_INLINE_VISIBILITY  -std=gnu99   -fvisibility-inlines-hidden -o CMakeFiles/cmTC_36629.dir/src.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-ZkFkzD/src.c
+        cc1: warning: command-line option '-fvisibility-inlines-hidden' is valid for C++/ObjC++ but not for C
+        Linking C executable cmTC_36629
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_36629.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_36629.dir/src.c.o -o cmTC_36629 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-ZkFkzD'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSourceCompiles.cmake:77 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:213 (check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:273 (_check_c_compiler_attribute)"
+      - "/usr/share/cmake-3.28/Modules/GenerateExportHeader.cmake:420 (_test_compiler_has_deprecated)"
+      - "cmake/Modules/GenerateExportHeader.cmake:73 (_GENERATE_EXPORT_HEADER)"
+      - "src/tools/idlpp/CMakeLists.txt:155 (generate_export_header)"
+    checks:
+      - "Performing Test COMPILER_HAS_DEPRECATED_ATTR"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "COMPILER_HAS_DEPRECATED_ATTR"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_b9487/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_b9487.dir/build.make CMakeFiles/cmTC_b9487.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT'
+        Building C object CMakeFiles/cmTC_b9487.dir/src.c.o
+        /usr/bin/cc -DCOMPILER_HAS_DEPRECATED_ATTR  -std=gnu99 -o CMakeFiles/cmTC_b9487.dir/src.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT/src.c
+        /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT/src.c: In function ‘main’:
+        /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT/src.c:2:5: warning: ‘somefunc’ is deprecated [-Wdeprecated-declarations]
+            2 |     int main() { return somefunc();}
+              |     ^~~
+        /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT/src.c:1:37: note: declared here
+            1 | __attribute__((__deprecated__)) int somefunc() { return 0; }
+              |                                     ^~~~~~~~
+        Linking C executable cmTC_b9487
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_b9487.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_b9487.dir/src.c.o -o cmTC_b9487 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-xoGbgT'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/ddsrt/CMakeLists.txt:155 (check_symbol_exists)"
+    checks:
+      - "Looking for gethostname"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-Zf6a2I"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-Zf6a2I"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "DDSRT_HAVE_GETHOSTNAME"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-Zf6a2I'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_e9baa/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_e9baa.dir/build.make CMakeFiles/cmTC_e9baa.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-Zf6a2I'
+        Building C object CMakeFiles/cmTC_e9baa.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_e9baa.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-Zf6a2I/CheckSymbolExists.c
+        Linking C executable cmTC_e9baa
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_e9baa.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_e9baa.dir/CheckSymbolExists.c.o -o cmTC_e9baa 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-Zf6a2I'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/ddsrt/CMakeLists.txt:156 (check_symbol_exists)"
+    checks:
+      - "Looking for inet_ntop"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-LWnNDO"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-LWnNDO"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "DDSRT_HAVE_INET_NTOP"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-LWnNDO'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_57c40/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_57c40.dir/build.make CMakeFiles/cmTC_57c40.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-LWnNDO'
+        Building C object CMakeFiles/cmTC_57c40.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_57c40.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-LWnNDO/CheckSymbolExists.c
+        Linking C executable cmTC_57c40
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_57c40.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_57c40.dir/CheckSymbolExists.c.o -o cmTC_57c40 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-LWnNDO'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/ddsrt/CMakeLists.txt:157 (check_symbol_exists)"
+    checks:
+      - "Looking for inet_pton"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-bchbTA"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-bchbTA"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "DDSRT_HAVE_INET_PTON"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-bchbTA'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_288b8/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_288b8.dir/build.make CMakeFiles/cmTC_288b8.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-bchbTA'
+        Building C object CMakeFiles/cmTC_288b8.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_288b8.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-bchbTA/CheckSymbolExists.c
+        Linking C executable cmTC_288b8
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_288b8.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_288b8.dir/CheckSymbolExists.c.o -o cmTC_288b8 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-bchbTA'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/ddsrt/CMakeLists.txt:158 (check_symbol_exists)"
+    checks:
+      - "Looking for getaddrinfo"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-XoiX53"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-XoiX53"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "DDSRT_HAVE_GETADDRINFO"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-XoiX53'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_5912e/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_5912e.dir/build.make CMakeFiles/cmTC_5912e.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-XoiX53'
+        Building C object CMakeFiles/cmTC_5912e.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_5912e.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-XoiX53/CheckSymbolExists.c
+        Linking C executable cmTC_5912e
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_5912e.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_5912e.dir/CheckSymbolExists.c.o -o cmTC_5912e 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-XoiX53'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:140 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckSymbolExists.cmake:66 (__CHECK_SYMBOL_EXISTS_IMPL)"
+      - "src/ddsrt/CMakeLists.txt:159 (check_symbol_exists)"
+    checks:
+      - "Looking for gethostbyname_r"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-dfdwsF"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-dfdwsF"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "DDSRT_HAVE_GETHOSTBYNAME_R"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-dfdwsF'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_332d1/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_332d1.dir/build.make CMakeFiles/cmTC_332d1.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-dfdwsF'
+        Building C object CMakeFiles/cmTC_332d1.dir/CheckSymbolExists.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_332d1.dir/CheckSymbolExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-dfdwsF/CheckSymbolExists.c
+        Linking C executable cmTC_332d1
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_332d1.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_332d1.dir/CheckSymbolExists.c.o -o cmTC_332d1 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-dfdwsF'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:146 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckTypeSize.cmake:271 (__check_type_size_impl)"
+      - "src/ddsrt/CMakeLists.txt:163 (check_type_size)"
+    checks:
+      - "Check size of struct sockaddr_in6"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-iB6j4p"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-iB6j4p"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "HAVE_SIZEOF_SOCKADDR_IN6"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-iB6j4p'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_c37e2/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_c37e2.dir/build.make CMakeFiles/cmTC_c37e2.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-iB6j4p'
+        Building C object CMakeFiles/cmTC_c37e2.dir/SIZEOF_SOCKADDR_IN6.c.o
+        /usr/bin/cc   -std=gnu99 -o CMakeFiles/cmTC_c37e2.dir/SIZEOF_SOCKADDR_IN6.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-iB6j4p/SIZEOF_SOCKADDR_IN6.c
+        Linking C executable cmTC_c37e2
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_c37e2.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_c37e2.dir/SIZEOF_SOCKADDR_IN6.c.o -o cmTC_c37e2 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-iB6j4p'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/Internal/CheckSourceCompiles.cmake:101 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckCSourceCompiles.cmake:52 (cmake_check_source_compiles)"
+      - "/usr/share/cmake-3.28/Modules/FindThreads.cmake:97 (CHECK_C_SOURCE_COMPILES)"
+      - "/usr/share/cmake-3.28/Modules/FindThreads.cmake:163 (_threads_check_libc)"
+      - "src/ddsrt/CMakeLists.txt:197 (find_package)"
+    checks:
+      - "Performing Test CMAKE_HAVE_LIBC_PTHREAD"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-JVSqa2"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-JVSqa2"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "CMAKE_HAVE_LIBC_PTHREAD"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-JVSqa2'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_edff2/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_edff2.dir/build.make CMakeFiles/cmTC_edff2.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-JVSqa2'
+        Building C object CMakeFiles/cmTC_edff2.dir/src.c.o
+        /usr/bin/cc -DCMAKE_HAVE_LIBC_PTHREAD  -std=gnu99 -o CMakeFiles/cmTC_edff2.dir/src.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-JVSqa2/src.c
+        Linking C executable cmTC_edff2
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_edff2.dir/link.txt --verbose=1
+        /usr/bin/cc CMakeFiles/cmTC_edff2.dir/src.c.o -o cmTC_edff2 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-JVSqa2'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckLibraryExists.cmake:69 (try_compile)"
+      - "src/ddsrt/CMakeLists.txt:265 (check_library_exists)"
+    checks:
+      - "Looking for clock_gettime in c"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-IgCjg7"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-IgCjg7"
+    cmakeVariables:
+      CMAKE_C_FLAGS: ""
+      CMAKE_C_FLAGS_DEBUG: "-g"
+      CMAKE_EXE_LINKER_FLAGS: ""
+      CMAKE_MODULE_PATH: "/home/nathan/IsaacLab/external/cyclonedds/cmake/Modules"
+    buildResult:
+      variable: "HAVE_CLOCK_GETTIME"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-IgCjg7'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile cmTC_1dcb0/fast
+        /usr/bin/gmake  -f CMakeFiles/cmTC_1dcb0.dir/build.make CMakeFiles/cmTC_1dcb0.dir/build
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-IgCjg7'
+        Building C object CMakeFiles/cmTC_1dcb0.dir/CheckFunctionExists.c.o
+        /usr/bin/cc   -DCHECK_FUNCTION_EXISTS=clock_gettime -std=gnu99 -o CMakeFiles/cmTC_1dcb0.dir/CheckFunctionExists.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-IgCjg7/CheckFunctionExists.c
+        Linking C executable cmTC_1dcb0
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/cmTC_1dcb0.dir/link.txt --verbose=1
+        /usr/bin/cc  -DCHECK_FUNCTION_EXISTS=clock_gettime CMakeFiles/cmTC_1dcb0.dir/CheckFunctionExists.c.o -o cmTC_1dcb0  -lc 
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/CMakeFiles/CMakeScratch/TryCompile-IgCjg7'
+        
+      exitCode: 0
+  -
+    kind: "try_compile-v1"
+    backtrace:
+      - "/usr/share/cmake-3.28/Modules/CheckIPOSupported.cmake:138 (try_compile)"
+      - "/usr/share/cmake-3.28/Modules/CheckIPOSupported.cmake:266 (_ipo_run_language_check)"
+      - "src/core/CMakeLists.txt:35 (check_ipo_supported)"
+    directories:
+      source: "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src"
+      binary: "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin"
+    buildResult:
+      variable: "_IPO_LANGUAGE_CHECK_RESULT"
+      cached: true
+      stdout: |
+        Change Dir: '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        
+        Run Build Command(s): /usr/bin/cmake -E env VERBOSE=1 /usr/bin/gmake -f Makefile
+        /usr/bin/cmake -S/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src -B/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin --check-build-system CMakeFiles/Makefile.cmake 0
+        /usr/bin/cmake -E cmake_progress_start /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin//CMakeFiles/progress.marks
+        /usr/bin/gmake  -f CMakeFiles/Makefile2 all
+        gmake[1]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        /usr/bin/gmake  -f CMakeFiles/foo.dir/build.make CMakeFiles/foo.dir/depend
+        gmake[2]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        cd /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/foo.dir/DependInfo.cmake
+        Dependee "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/foo.dir/DependInfo.cmake" is newer than depender "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/foo.dir/depend.internal".
+        Dependee "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/foo.dir/depend.internal".
+        Scanning dependencies of target foo
+        gmake[2]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        /usr/bin/gmake  -f CMakeFiles/foo.dir/build.make CMakeFiles/foo.dir/build
+        gmake[2]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        [ 25%] Building C object CMakeFiles/foo.dir/foo.c.o
+        /usr/bin/cc   -flto=auto -fno-fat-lto-objects -o CMakeFiles/foo.dir/foo.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src/foo.c
+        [ 50%] Linking C static library libfoo.a
+        /usr/bin/cmake -P CMakeFiles/foo.dir/cmake_clean_target.cmake
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/foo.dir/link.txt --verbose=1
+        "/usr/bin/gcc-ar-13" cr libfoo.a CMakeFiles/foo.dir/foo.c.o
+        "/usr/bin/gcc-ranlib-13" libfoo.a
+        gmake[2]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        [ 50%] Built target foo
+        /usr/bin/gmake  -f CMakeFiles/boo.dir/build.make CMakeFiles/boo.dir/depend
+        gmake[2]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        cd /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin && /usr/bin/cmake -E cmake_depends "Unix Makefiles" /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/boo.dir/DependInfo.cmake
+        Dependee "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/boo.dir/DependInfo.cmake" is newer than depender "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/boo.dir/depend.internal".
+        Dependee "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/CMakeDirectoryInformation.cmake" is newer than depender "/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles/boo.dir/depend.internal".
+        Scanning dependencies of target boo
+        gmake[2]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        /usr/bin/gmake  -f CMakeFiles/boo.dir/build.make CMakeFiles/boo.dir/build
+        gmake[2]: Entering directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        [ 75%] Building C object CMakeFiles/boo.dir/main.c.o
+        /usr/bin/cc   -flto=auto -fno-fat-lto-objects -o CMakeFiles/boo.dir/main.c.o -c /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/src/main.c
+        [100%] Linking C executable boo
+        /usr/bin/cmake -E cmake_link_script CMakeFiles/boo.dir/link.txt --verbose=1
+        /usr/bin/cc -flto=auto -fno-fat-lto-objects CMakeFiles/boo.dir/main.c.o -o boo  libfoo.a 
+        gmake[2]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        [100%] Built target boo
+        gmake[1]: Leaving directory '/home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin'
+        /usr/bin/cmake -E cmake_progress_start /home/nathan/IsaacLab/external/cyclonedds/build/src/core/CMakeFiles/_CMakeLTOTest-C/bin/CMakeFiles 0
+        
+      exitCode: 0
+...

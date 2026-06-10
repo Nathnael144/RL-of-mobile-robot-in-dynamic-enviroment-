@@ -1,0 +1,49 @@
+--- git status ---
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	Mobile-Robot-Navigation-Using-Deep-Reinforcement-Learning-and-ROS/
+	Turtlebot/turtlebot3/
+	rlmmbp/
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/warehouse_box_arrange/
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/unitree_g1_table_clean/
+	turtlebot3_machine_learning/
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py b/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
+index e1cd83d885f..6afa58459bb 100644
+--- a/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
++++ b/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
+@@ -602,8 +602,8 @@ class Stage2EventsCfg:
+         params={
+             "asset_cfg": SceneEntityCfg("robot"),
+             # Always reset the robot back to the initial position at the origin.
+-            # z is taken from the robot's default root state (typically ~0.05 m).
+-            "pose_range": {"x": (0.0, 0.0), "y": (0.0, 0.0), "yaw": (0.0, 0.0)},
++            # Force a small z offset so the robot settles onto the ground plane.
++            "pose_range": {"x": (0.0, 0.0), "y": (0.0, 0.0), "z": (0.05, 0.05), "yaw": (0.0, 0.0)},
+             "velocity_range": {},
+         },
+     )
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
+index 72b01368b49..85cf1c30d56 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
+@@ -7,3 +7,5 @@
+ """This sub-module contains the functions that are specific to the locomanipulation environments."""
+ 
+ from .tracking import *  # noqa
++from .pick_place import *  # noqa
++from .warehouse_box_arrange import *  # noqa

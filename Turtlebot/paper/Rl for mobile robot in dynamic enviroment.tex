@@ -1,0 +1,445 @@
+\documentclass[journal]{IEEEtran}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{cite}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\usepackage{titlesec}
+\titleformat{\section}[block]{\bfseries\centering}{\Roman{section}.}{0.5em}{}
+\titleformat{\subsection}[block]{\bfseries\itshape}{\Alph{subsection}.}{0.5em}{}
+\titleformat{\subsubsection}[block]{\bfseries\itshape}{\arabic{subsubsection})}{0.5em}{}
+
+\begin{document}
+
+\title{RL for Robot Navigation in Dynamic Environments}
+
+\author{Nathnael~Z,~Author~Name,~Muhammad~Ilyas\\
+\small $^{1}$School of Information Technologies and Engineering,
+Kazakh-British Technical University, Almaty, Kazakhstan.\\
+\small Correspondence: \href{mailto:m.ilyas@kbtu.kz}{m.ilyas@kbtu.kz}}
+
+\maketitle
+
+\begin{abstract}
+This work presents a simulation-based reinforcement learning framework for reactive navigation of a TurtleBot3 robot in cluttered indoor environments. A Proximal Policy Optimization (PPO) agent is trained in Isaac Lab using high-throughput parallel simulation, where each policy step is informed by robot-centric LiDAR and goal-relative features. The control design uses a minimal continuous action space focused on steering, while maintaining a constant forward velocity, enabling stable learning and smooth trajectories under dense obstacle interactions. To improve robustness in non-stationary scenes, training is structured as a curriculum progressing from static layouts to mixed static--dynamic obstacle settings with randomized motion patterns. A safety-oriented velocity modulation mechanism is integrated to reduce forward speed under high local collision risk, improving traversal behaviour during obstacle crossings. Across large-scale simulation experiments, the learned policy achieves reliable goal-reaching with collision-aware behaviour and demonstrates consistent performance under varied obstacle configurations. These results show that simulation-only PPO training with structured observations, curriculum progression, and safety-aware control can produce effective reactive navigation policies for dynamic environments.
+\end{abstract}
+
+\section{Introduction}
+Autonomous navigation in cluttered environments remains a core problem in mobile robotics. A navigation policy must simultaneously pursue long-horizon goals and react to local hazards under partial observability, sensing noise, and changing obstacle layouts. Classical methods such as potential fields~\cite{Khatib1986}, Dynamic Window Approach (DWA)~\cite{Fox1997}, and sampling-based planning (e.g., RRT$^{*}$)~\cite{Karaman2011} provide strong geometric and kinematic foundations, but their performance in dense or highly dynamic scenes depends heavily on hand-tuned cost functions and planner--controller coupling. In practice, these systems can become brittle when local interactions (e.g., short-horizon crossing conflicts) are not well represented by fixed heuristics.
+
+Reinforcement learning (RL) offers an alternative by directly optimizing closed-loop behavior from interaction data~\cite{Sutton2018}. In particular, policy-gradient actor--critic methods have shown stable learning for continuous-control robotics tasks~\cite{Schulman2015}. Among these, Proximal Policy Optimization (PPO)~\cite{Schulman2017} has become a standard baseline due to implementation simplicity and robust optimization behavior. For mobile navigation, RL enables end-to-end learning from compact robot-centric observations (e.g., LiDAR and relative goal features), reducing dependence on handcrafted local planning rules while preserving reactive control.
+
+Recent mapless navigation literature has explored deep RL policies conditioned on range sensing and goal direction, with promising obstacle-avoidance behavior in simulation~\cite{Tai2017,Chen2017}. However, many studies focus primarily on static scenes or limited dynamic interaction complexity, where crossing maneuvers with moving obstacles remain challenging. In such settings, purely reward-driven learning can produce aggressive trajectories unless training distributions and safety incentives are carefully structured.
+
+Another enabling factor is large-scale parallel simulation. GPU-accelerated simulators substantially improve sample throughput and make policy optimization feasible for high-dimensional, contact-rich robotics tasks~\cite{Makoviychuk2021,Rudin2022}. This motivates simulation-centric pipelines that combine (i) scalable parallel rollouts, (ii) structured observation design, and (iii) curriculum progression from easier to harder scenarios.
+
+In this work, we study reactive TurtleBot3 navigation in Isaac Lab using PPO, trained in a mixed static--dynamic obstacle environment. The policy consumes robot-centric LiDAR and relative goal features and outputs continuous steering control under differential-drive constraints. To improve behavior in dynamic crossings, training is performed with progressively harder scene conditions and safety-aware reward terms that penalize risky motion near obstacles. This simulation-focused formulation targets reliable goal-reaching with reduced collision behavior in non-stationary clutter.
+
+\section{Methodology}
+
+\begin{figure}[!h]
+\centering
+\includegraphics[width=0.9\linewidth]{,ethdology diagram.png}
+\caption{Methodology Overview: System architecture showing observation pipeline, PPO training with curriculum learning, and safety layer with speed gating.}
+\label{fig:methodology}
+\end{figure}
+
+\subsection{Problem Formulation}
+We formulate TurtleBot3 navigation as a discrete-time Markov Decision Process (MDP) defined by
+\begin{equation}
+\left(\mathcal{S},\mathcal{A},P,r,\gamma\right),
+\end{equation}
+where $\mathcal{S}$ is the observation space, $\mathcal{A}$ is the action space,
+$P(s_{t+1}\mid s_t,a_t)$ is the state transition probability,
+$r(s_t,a_t)$ is the reward function, and $\gamma=0.99$ is the discount factor.
+
+\subsubsection{Observation Space}
+\begin{equation}
+s_t\in\mathbb{R}^{76}
+\end{equation}
+The policy observes a robot-centric feature vector $s_t$ at each control step:
+\begin{equation}
+s_t=[\theta_g,d_g,r_{\min},\alpha_{\min},\mathbf{L}],
+\end{equation}
+where:
+\begin{itemize}
+\item $\theta_g\in[-\pi,\pi]$ is the signed heading angle to the goal in robot frame:
+\begin{equation}
+\theta_g=\mathrm{wrap}\!\left(\mathrm{atan2}(\Delta y,\Delta x)-\psi_r\right),
+\end{equation}
+\item $d_g\in[0,\infty)$ is Euclidean distance to goal:
+\begin{equation}
+d_g=\sqrt{(\Delta x)^2+(\Delta y)^2},
+\end{equation}
+\item $r_{\min}\in[0,3.5]$ is minimum LiDAR range (closest obstacle):
+\begin{equation}
+r_{\min}=\min_i\,\mathrm{clamp}(d_i,0,3.5),
+\end{equation}
+\item $\alpha_{\min}\in[-\pi,\pi]$ is bearing angle to closest obstacle,
+\item $\mathbf{L}\in[0,3.5]^{72}$ is the LiDAR scan vector with 72 equally-spaced beams
+(5$^\circ$ angular resolution, 360$^\circ$ coverage).
+\end{itemize}
+
+Each range measurement is clamped to prevent infinite values from producing NaN gradients:
+\begin{equation}
+\tilde d_i=\mathrm{clamp}(d_i,0,d_{\max}),\qquad d_{\max}=3.5\ \mathrm{m}.
+\end{equation}
+
+The total observation vector has dimension $2+2+72=76$.
+
+\subsubsection{Action Space}
+The policy outputs a continuous scalar action:
+\begin{equation}
+a_t\in(-\infty,\infty).
+\end{equation}
+This raw action is normalized and scaled to angular velocity:
+\begin{equation}
+\omega_{\mathrm{cmd}}=s_\omega\cdot\mathrm{clip}(a_t,-1,1),
+\end{equation}
+where $s_\omega=0.7$ rad/s is the action scaling factor. The linear velocity is fixed:
+\begin{equation}
+v_{\mathrm{cmd}}=0.5\ \mathrm{m/s}.
+\end{equation}
+
+Commands are converted to differential-drive wheel velocities:
+\begin{equation}
+\omega_L=\frac{v_{\text{cmd}}-\frac{b}{2}\omega_{\text{cmd}}}{r_w},\quad
+\omega_R=\frac{v_{\text{cmd}}+\frac{b}{2}\omega_{\text{cmd}}}{r_w},
+\end{equation}
+where $b=0.16$ m is the wheel base and $r_w=0.033$ m is the wheel radius.
+
+A first-order exponential moving average (EMA) filter smooths commands:
+\begin{equation}
+a_{\mathrm{smooth}}(t)=0.1\,a_t+0.9\,a_{\mathrm{smooth}}(t-1).
+\end{equation}
+
+\subsubsection{Reward Function}
+The cumulative return
+\begin{equation}
+G_t=\sum_{k=0}^{\infty}\gamma^k r_{t+k}
+\end{equation}
+is shaped using:
+\begin{align}
+r_t &= w_{gr}\,r_{\mathrm{goal\_reached}}(t)+w_{gd}\,r_{\mathrm{goal\_distance}}(t)\notag\\
+&\quad +w_{col}\,r_{\mathrm{collision}}(t)+w_h\,r_{\mathrm{heading}}(t)\notag\\
+&\quad +w_{ar}\,r_{\mathrm{action\_rate}}(t)+w_{av}\,r_{\mathrm{ang\_vel}}(t)+w_{tp}\,r_{\mathrm{time}}(t).
+\end{align}
+
+Reward terms are defined as:
+
+\textbf{Goal Reached (sparse):}
+\begin{equation}
+r_{\mathrm{goal\_reached}}(t)=
+\begin{cases}
++1.0, & \text{if } d_g(t)<0.2\ \mathrm{m},\\
+0, & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+\textbf{Goal Distance Progress (dense):}
+\begin{equation}
+r_{\mathrm{goal\_distance}}(t)=d_g(t-1)-d_g(t).
+\end{equation}
+
+\textbf{Collision Penalty (sparse):}
+\begin{equation}
+r_{\mathrm{collision}}(t)=
+\begin{cases}
+-1.0, & \text{if } r_{\min}(t)<0.1\ \mathrm{m},\\
+0, & \text{otherwise.}
+\end{cases}
+\end{equation}
+
+\textbf{Heading Alignment:}
+\begin{equation}
+r_{\mathrm{heading}}(t)=\cos\!\left(\theta_g(t)\right)-1.
+\end{equation}
+
+\textbf{Action Rate Smoothness:}
+\begin{equation}
+r_{\mathrm{action\_rate}}(t)=-\left\|a_t-a_{t-1}\right\|^2.
+\end{equation}
+
+\textbf{Angular Velocity Penalty:}
+\begin{equation}
+r_{\mathrm{ang\_vel}}(t)=-\left|\omega_{\mathrm{cmd}}(t)\right|.
+\end{equation}
+
+\textbf{Time Penalty:}
+\begin{equation}
+r_{\mathrm{time}}(t)=-0.001.
+\end{equation}
+
+Weights are set as:
+\begin{align}
+&w_{gr}=100,\quad w_{gd}=50,\quad w_{col}=-110,\notag\\
+&w_h=1,\quad w_{ar}=-0.1,\quad w_{av}=-0.5,\quad w_{tp}=-0.001.
+\end{align}
+
+\subsection{Training Setup}
+\subsubsection{Reinforcement Learning Algorithm}
+We use Proximal Policy Optimization (PPO) [6] to train the policy. PPO optimizes:
+\begin{equation}
+L_{\mathrm{CLIP}}(\theta)=\mathbb{E}_t\!\left[\min\!\left(r_t(\theta)A_t,\;\mathrm{clip}(r_t(\theta),1-\epsilon,1+\epsilon)A_t\right)\right],
+\end{equation}
+where
+\begin{equation}
+r_t(\theta)=\frac{\pi_\theta(a_t\mid s_t)}{\pi_{\theta_{\mathrm{old}}}(a_t\mid s_t)}.
+\end{equation}
+
+The generalized advantage estimate (GAE) with $\lambda=0.95$ is:
+\begin{equation}
+A_t = \sum_{l=0}^{\infty} (\gamma\lambda)^l \delta_{t+l}, \quad
+\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t).
+\end{equation}
+
+The full training loss is:
+\begin{equation}
+L_{\mathrm{total}}(\theta,\phi)=L_{\mathrm{CLIP}}(\theta)+c_1L_{\mathrm{value}}(\phi)-c_2H\!\left[\pi_\theta(s_t)\right],
+\end{equation}
+where $c_1=1$, $c_2=0.001$, and $H[\pi]$ is policy entropy.
+
+\subsubsection{Network Architecture}
+Both actor and critic are multi-layer perceptrons (MLPs):
+
+Actor network:
+\begin{equation}
+\mu_\theta(s)=\mathrm{Linear}_{\mathrm{out}}\!\left(\mathrm{ELU}\!\left(\mathrm{Linear}_{128}\!\left(\mathrm{ELU}\!\left(\mathrm{Linear}_{128}(s)\right)\right)\right)\right).
+\end{equation}
+
+Critic network:
+\begin{equation}
+V_\phi(s)=\mathrm{Linear}_{\mathrm{out}}\!\left(\mathrm{ELU}\!\left(\mathrm{Linear}_{128}\!\left(\mathrm{ELU}\!\left(\mathrm{Linear}_{128}(s)\right)\right)\right)\right).
+\end{equation}
+
+Configuration:
+\begin{itemize}
+\item Input dimension: 76,
+\item Hidden layers: 128, 128,
+\item Activation: ELU,
+\item Output dimension: actor 1, critic 1,
+\item Initialization: orthogonal, gain $\sqrt{2}$.
+\end{itemize}
+
+\subsubsection{Training Hyperparameters}
+\begin{table}[!t]
+\centering
+\caption{Training Hyperparameters}
+\begin{tabular}{p{4.2cm}l}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Number of parallel environments & 512 \\
+Learning rate (both networks) & $3\times10^{-4}$ \\
+Discount factor ($\gamma$) & 0.99 \\
+GAE coefficient ($\lambda$) & 0.95 \\
+PPO clipping range ($\epsilon$) & 0.2 \\
+Value function coefficient ($c_1$) & 1.0 \\
+Entropy coefficient ($c_2$) & 0.001 \\
+Rollout length (steps) & 512 \\
+Number of epochs per update & 4 \\
+Mini-batch size & 64 \\
+Max optimization iterations & 32,000 \\
+Physics step ($\Delta t_{\mathrm{phys}}$) & 0.00833 s (120 Hz) \\
+Control step ($\Delta t_{\mathrm{ctrl}}$) & 0.0333 s (30 Hz) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Environment and Simulation}
+\subsubsection{Simulation Platform}
+Training is conducted in Isaac Lab, a GPU-accelerated physics simulation framework built on NVIDIA Omniverse. The simulator enables parallel instantiation of identical environments on a single GPU, significantly accelerating sample collection.
+
+Simulation configuration:
+\begin{itemize}
+\item Physics engine: PhysX 5.1,
+\item GPU: NVIDIA A40 (48 GB VRAM),
+\item Number of parallel environments: 512,
+\item Physics substeps: 4 (per control step),
+\item Total simulation frequency: 120 Hz.
+\end{itemize}
+
+\subsubsection{Arena and Obstacle Layout}
+Experiments are conducted in a rectangular arena of dimensions $6\times6$ m bounded by walls. The environment contains:
+\begin{itemize}
+\item Static obstacles: 8 cylindrical pillars of radius 0.15 m, height 1.0 m, fixed positions,
+\item Dynamic obstacles: 10 cubes (side length 0.3 m) with randomized velocities $v_{\mathrm{dyn}}\in[-0.8,0.8]$ m/s sampled uniformly per episode,
+\item Robot: TurtleBot3 Burger with differential-drive kinematics.
+\end{itemize}
+Goal positions are randomly sampled at each episode reset, requiring generalization to unseen targets.
+
+\subsubsection{Curriculum Learning}
+Training is structured in three phases:
+\begin{itemize}
+\item \textbf{Phase 1 (0--10k iterations):} static obstacles only.
+\item \textbf{Phase 2 (10k--22k iterations):} mixed static + slow dynamic obstacles, $v_{\mathrm{dyn}}\in[-0.3,0.3]$ m/s.
+\item \textbf{Phase 3 (22k--32k iterations):} mixed full-speed dynamic obstacles, $v_{\mathrm{dyn}}\in[-0.8,0.8]$ m/s.
+\end{itemize}
+This curriculum improves sample efficiency and stability by gradually increasing task difficulty.
+
+\subsection{Safety Layer (Optional Speed Modulation)}
+To improve reactive behavior near moving obstacles without full retraining, we apply a speed-modulation gate that scales linear velocity based on front-sector collision risk.
+
+\subsubsection{Time-to-Collision Estimation}
+Front-sector LiDAR range in a 60$^\circ$ cone is:
+\begin{equation}
+r_{\mathrm{front}}=\min_{i\in[-30^\circ,+30^\circ]}\hat d_i.
+\end{equation}
+
+Range-rate is estimated by finite difference:
+\begin{equation}
+\dot r_{\mathrm{front}}=\frac{r_{\mathrm{front}}(t)-r_{\mathrm{front}}(t-1)}{\Delta t_{\mathrm{ctrl}}}.
+\end{equation}
+
+Time-to-collision (TTC) is approximated as:
+\begin{equation}
+\mathrm{TTC}=\frac{r_{\mathrm{front}}}{\max(-\dot r_{\mathrm{front}},\epsilon)},\qquad \epsilon=1\times10^{-6}.
+\end{equation}
+
+\subsubsection{Speed Gating Function}
+Distance gate ($d_{\mathrm{stop}}=0.45$ m, $d_{\mathrm{go}}=1.2$ m):
+\begin{equation}
+g_d=\mathrm{clamp}\!\left(\frac{r_{\mathrm{front}}-d_{\mathrm{stop}}}{d_{\mathrm{go}}-d_{\mathrm{stop}}},0,1\right).
+\end{equation}
+
+TTC gate ($t_{\mathrm{stop}}=0.8$ s, $t_{\mathrm{go}}=2.0$ s):
+\begin{equation}
+g_t=\mathrm{clamp}\!\left(\frac{\mathrm{TTC}-t_{\mathrm{stop}}}{t_{\mathrm{go}}-t_{\mathrm{stop}}},0,1\right).
+\end{equation}
+
+Final linear velocity:
+\begin{equation}
+v_{\mathrm{safe}}=v_{\mathrm{cmd}}\cdot\min(g_d,g_t).
+\end{equation}
+Angular velocity remains unchanged.
+
+\subsection{Evaluation Metrics}
+Policy performance is evaluated using:
+\begin{itemize}
+\item Success Rate: percentage of episodes where the robot reaches the goal ($d_g<0.2$ m) without collision,
+\item Collision Rate: percentage of episodes where $r_{\min}<0.1$ m,
+\item Average Episode Return: mean cumulative reward per episode,
+\item Goal Distance Progress: average decrease in goal distance per step.
+\end{itemize}
+
+\section{Experimental Results}
+
+\subsection{Training Performance}
+
+The policy was trained using the curriculum learning approach described in Section III across 32,000 iterations. The plots in this section are generated directly from TensorBoard logs and rendered in IEEE-compatible figure sizes. For visual clarity, each curve shows the raw logged scalar together with a moving-average trend. Figure~\ref{fig:training_metrics} shows the reward progression across the three curriculum phases.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\linewidth]{results_plots/episode_return.png}
+\caption{Training Progress: Mean episodic reward from the TensorBoard training logs over 32,000 iterations. The shaded regions indicate the three curriculum phases: static obstacles, slow dynamic obstacles, and full dynamic obstacles.}
+\label{fig:training_metrics}
+\end{figure}
+
+\subsection{Static Environment Analysis}
+
+To isolate performance in static scenes, we analyze the single static-environment training run (iterations 0--6999), where only static obstacles are present. Figure~\ref{fig:static_phase} shows reward, success-rate, and collision-rate dynamics for this run, with the highlighted marker at iteration 6449 corresponding to the reported terminal snapshot.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.48\linewidth]{1.png}\hfill
+\includegraphics[width=0.48\linewidth]{2.png}\\[2mm]
+\includegraphics[width=0.48\linewidth]{3.png}\hfill
+\includegraphics[width=0.48\linewidth]{4.png}
+\caption{Training and rollout snapshots: (1) static-environment training, (2) TurtleBot3 heading to the goal, (3) parallel environments during training, and (4) dynamic-environment training.}
+\label{fig:training_snapshots}
+\end{figure}
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\linewidth]{results_plots/static_phase_analysis.png}
+\caption{Static-Environment Training Dynamics (single run, 0--6999 iterations): raw and moving-average trends for reward, success rate, and collision rate. The dashed vertical line marks iteration 6449, which matches the terminal log snapshot used for metric reporting.}
+\label{fig:static_phase}
+\end{figure}
+
+Based on the static-environment terminal log snapshot at iteration $6449/6999$, the observed training statistics are:
+\begin{itemize}
+\item \textbf{Mean Reward:} $4.83$.
+\item \textbf{Mean Episode Length:} $119.65$ steps.
+\item \textbf{Goal-Reached Termination Rate:} $97.78\%$.
+\item \textbf{Collision Termination Rate:} $2.22\%$.
+\item \textbf{Distance-Progress Term:} $0.0001$.
+\item \textbf{Goal-Reached Reward Term:} $0.1237$, \textbf{Heading Term:} $0.1081$, \textbf{Collision Term:} $-0.0016$.
+\end{itemize}
+
+These static-phase results indicate strong goal-reaching behavior in the static setting with low collision frequency before transitioning to the dynamic-obstacle curricula.
+
+\subsection{Evaluation Metrics}
+
+Policy performance is summarized from the TensorBoard logs using the mean over the last 200 logged steps for each metric:
+
+\begin{itemize}
+\item \textbf{Success Rate:} Percentage of episodes reaching the goal ($d_g<0.2$ m). Final logged mean: $64.79\%$.
+\item \textbf{Collision Rate:} Percentage of episodes terminating by collision. Final logged mean: $34.65\%$.
+\item \textbf{Average Episode Return:} Mean logged episodic reward under the reward function defined in Section III.C. Final logged mean: $0.893$.
+\item \textbf{Goal Distance Progress:} Mean per-step distance-progress reward component. Final logged mean: $0.385$ mm/step.
+\end{itemize}
+
+Figure~\ref{fig:success_metrics} illustrates success-rate evolution. The policy improves substantially from the earliest training phase and stabilizes near $65\%$ after the introduction of dynamic obstacles.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\linewidth]{results_plots/success_rate.png}
+\caption{Success Rate Progression: Goal-reached termination ratio from the TensorBoard logs. Vertical dashed lines indicate curriculum phase transitions at 10k and 22k iterations.}
+\label{fig:success_metrics}
+\end{figure}
+
+Figure~\ref{fig:collision_metrics} shows the corresponding collision trend. Although the policy becomes more goal-directed over training, the final collision rate indicates that dynamic obstacle avoidance remains a challenging part of the task.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\linewidth]{results_plots/collision_rate.png}
+\caption{Collision Rate Progression: Collision-termination ratio from the TensorBoard logs across the full training run. The smoothed trend shows partial improvement but also highlights the difficulty of the mixed dynamic-obstacle setting.}
+\label{fig:collision_metrics}
+\end{figure}
+
+Figure~\ref{fig:eval_dashboard} provides a compact summary of all four tracked metrics, including the goal-distance-progress signal.
+
+\begin{figure}[!t]
+\centering
+\includegraphics[width=0.95\linewidth]{results_plots/evaluation_dashboard.png}
+\caption{Evaluation Metrics Dashboard: summary of mean episodic reward, success rate, collision rate, and goal-distance progress derived from the TensorBoard logs.}
+\label{fig:eval_dashboard}
+\end{figure}
+
+\subsection{Results in Context}
+
+Taken together, the results indicate that the policy learns meaningful goal-directed behavior, but the mixed dynamic-obstacle setting remains challenging. The reward curve in Fig.~\ref{fig:training_metrics} shows that training is stable and benefits from curriculum progression, especially during the transition from static to slow-dynamic scenes. The success-rate trend in Fig.~\ref{fig:success_metrics} confirms that the agent improves substantially over its initial policy, while the collision trend in Fig.~\ref{fig:collision_metrics} shows that obstacle interactions are still a dominant failure mode in later phases.
+
+This behavior is consistent with the task formulation in Section III: the agent must simultaneously align with the goal, maintain forward motion, and react to moving obstacles using only robot-centric sensing. Therefore, the final logged performance should be interpreted as evidence of successful learning under difficult conditions rather than as a fully solved navigation benchmark. The dashboard in Fig.~\ref{fig:eval_dashboard} summarizes this trade-off: moderate-to-strong success, non-negligible collision frequency, positive average return, and near-zero but improving distance-progress trend.
+
+\section{Conclusion}
+
+This work demonstrates that simulation-based reinforcement learning with structured curriculum progression can produce meaningful reactive-navigation behavior for mobile robots in dynamic environments. The PPO agent trained in Isaac Lab reaches a final logged success rate of $64.79\%$ with a collision rate of $34.65\%$, showing clear learning progress while also revealing the remaining difficulty of the dynamic-obstacle task. Key contributions include: (i) systematic curriculum design that progresses from static to dynamic obstacles, (ii) safety-aware reward shaping with time-to-collision estimation, and (iii) an end-to-end training and analysis pipeline built entirely in simulation.
+
+\textbf{Limitations:} The current work assumes constant forward speed and 2D planar navigation. The policy is trained in simulation without sim-to-real transfer validation. The safety layer uses simple range-based estimation and may not generalize to high-speed or extreme dynamic scenarios.
+
+\textbf{Future Work:} Future directions include variable-speed control, 3D navigation with height sensing, sim-to-real transfer via domain randomization, multi-agent scenarios, and comparison with classical navigation baselines (DWA, TEB) on identical test sets.
+
+\begin{thebibliography}{99}
+\bibitem{Khatib1986} O. Khatib, ``Real-time obstacle avoidance for manipulators and mobile robots,'' \textit{Int. J. Robot. Res.}, 1986.
+\bibitem{Fox1997} D. Fox, W. Burgard, and S. Thrun, ``The dynamic window approach to collision avoidance,'' \textit{IEEE Robot. Autom. Mag.}, 1997.
+\bibitem{Karaman2011} S. Karaman and E. Frazzoli, ``Sampling-based algorithms for optimal motion planning,'' \textit{Int. J. Robot. Res.}, 2011.
+\bibitem{Sutton2018} R. Sutton and A. Barto, \textit{Reinforcement Learning: An Introduction}, 2nd ed., 2018.
+\bibitem{Schulman2015} J. Schulman et al., ``Trust region policy optimization,'' \textit{ICML}, 2015.
+\bibitem{Schulman2017} J. Schulman et al., ``Proximal policy optimization algorithms,'' arXiv:1707.06347, 2017.
+\bibitem{Tai2017} L. Tai, G. Paolo, and M. Liu, ``Virtual-to-real deep reinforcement learning for mapless navigation,'' \textit{IROS Workshop}, 2017.
+\bibitem{Chen2017} Y. F. Chen et al., ``Socially aware motion planning with deep reinforcement learning,'' \textit{IROS}, 2017.
+\bibitem{Makoviychuk2021} V. Makoviychuk et al., ``Isaac Gym: High performance GPU-based physics simulation for robot learning,'' 2021.
+\bibitem{Rudin2022} N. Rudin et al., ``Learning to walk in minutes using massively parallel deep reinforcement learning,'' \textit{CoRL}, 2022.
+\end{thebibliography}
+
+\section*{Author Information}
+
+\textbf{Nathnael Z} received the B.S. degree in robotics and virtual engineering from the University of Science and Technology, Daejeon, South Korea, in 2016. He is currently a faculty member at KBTU, Kazakhstan. His research interests include robot navigation and applications of deep learning and reinforcement learning in robotics.
+
+\vspace{0.5em}
+
+\textbf{Muhammad Ilyas} received the Ph.D. degree in robotics and virtual engineering from the University of Science and Technology, Daejeon, South Korea, in 2016. He is currently a faculty member at KBTU, Kazakhstan. His research interests include robot navigation and applications of deep learning and reinforcement learning in robotics.
+
+\end{document}

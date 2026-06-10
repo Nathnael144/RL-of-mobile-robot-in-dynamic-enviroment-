@@ -1,0 +1,103 @@
+--- git status ---
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   isaaclab.sh
+	modified:   scripts/reinforcement_learning/rsl_rl/play.py
+	modified:   scripts/reinforcement_learning/rsl_rl/train.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/navigation/config/anymal_c/__init__.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	Turtlebot/
+	docs/source/overview/imitation-learning/cosmos_navigation_integration.md
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/navigation/config/anymal_c/navigation_visuomotor_cosmos_env_cfg.py
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/isaaclab.sh b/isaaclab.sh
+index 00008d6ec82..ce67750f1df 100755
+--- a/isaaclab.sh
++++ b/isaaclab.sh
+@@ -12,8 +12,8 @@
+ # Exits if error occurs
+ set -e
+ 
+-# Set tab-spaces
+-tabs 4
++# Set tab-spaces (skip in dumb terminals, e.g. Cursor IDE)
++tabs 4 2>/dev/null || true
+ 
+ # get source directory
+ export ISAACLAB_PATH="$( cd "$( dirname "${BASH_SOURCE[0]}" )" &> /dev/null && pwd )"
+diff --git a/scripts/reinforcement_learning/rsl_rl/play.py b/scripts/reinforcement_learning/rsl_rl/play.py
+index beb92072173..9ed8a05bcf9 100644
+--- a/scripts/reinforcement_learning/rsl_rl/play.py
++++ b/scripts/reinforcement_learning/rsl_rl/play.py
+@@ -106,7 +106,11 @@ def main(env_cfg: ManagerBasedRLEnvCfg | DirectRLEnvCfg | DirectMARLEnvCfg, agen
+             print("[INFO] Unfortunately a pre-trained checkpoint is currently unavailable for this task.")
+             return
+     elif args_cli.checkpoint:
+-        resume_path = retrieve_file_path(args_cli.checkpoint)
++        # If load_run is set, resolve checkpoint under the run directory; otherwise try retrieve_file_path (full path or asset)
++        if agent_cfg.load_run is not None:
++            resume_path = get_checkpoint_path(log_root_path, agent_cfg.load_run, args_cli.checkpoint)
++        else:
++            resume_path = retrieve_file_path(args_cli.checkpoint)
+     else:
+         resume_path = get_checkpoint_path(log_root_path, agent_cfg.load_run, agent_cfg.load_checkpoint)
+ 
+diff --git a/scripts/reinforcement_learning/rsl_rl/train.py b/scripts/reinforcement_learning/rsl_rl/train.py
+index 0cce12d7eba..dd4e80c213b 100644
+--- a/scripts/reinforcement_learning/rsl_rl/train.py
++++ b/scripts/reinforcement_learning/rsl_rl/train.py
+@@ -18,7 +18,12 @@ import cli_args  # isort: skip
+ # add argparse arguments
+ parser = argparse.ArgumentParser(description="Train an RL agent with RSL-RL.")
+ parser.add_argument("--video", action="store_true", default=False, help="Record videos during training.")
+-parser.add_argument("--video_length", type=int, default=200, help="Length of the recorded video (in steps).")
++parser.add_argument(
++    "--video_length",
++    type=int,
++    default=200,
++    help="Length of the recorded video (in steps). Use 1800 for ~1 minute at 30 fps.",
++)
+ parser.add_argument("--video_interval", type=int, default=2000, help="Interval between video recordings (in steps).")
+ parser.add_argument("--num_envs", type=int, default=None, help="Number of environments to simulate.")
+ parser.add_argument("--task", type=str, default=None, help="Name of the task.")
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/navigation/config/anymal_c/__init__.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/navigation/config/anymal_c/__init__.py
+index bcedc58f3f0..93153bf054c 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/navigation/config/anymal_c/__init__.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/navigation/config/anymal_c/__init__.py
+@@ -32,3 +32,26 @@ gym.register(
+         "skrl_cfg_entry_point": f"{agents.__name__}:skrl_flat_ppo_cfg.yaml",
+     },
+ )
++
++# Visuomotor Navigation with camera for Cosmos pipeline (record demos → Cosmos augment → train BC/RL)
++gym.register(
++    id="Isaac-Navigation-Flat-Anymal-C-Visuomotor-Cosmos-v0",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.navigation_visuomotor_cosmos_env_cfg:NavigationVisuomotorCosmosEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:NavigationEnvPPORunnerCfg",
++        "skrl_cfg_entry_point": f"{agents.__name__}:skrl_flat_ppo_cfg.yaml",
++    },
++)
++
++gym.register(
++    id="Isaac-Navigation-Flat-Anymal-C-Visuomotor-Cosmos-Play-v0",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    disable_env_checker=True,
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.navigation_visuomotor_cosmos_env_cfg:NavigationVisuomotorCosmosEnvCfg_PLAY",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:NavigationEnvPPORunnerCfg",
++        "skrl_cfg_entry_point": f"{agents.__name__}:skrl_flat_ppo_cfg.yaml",
++    },
++)

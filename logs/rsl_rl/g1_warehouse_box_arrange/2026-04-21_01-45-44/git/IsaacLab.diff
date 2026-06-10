@@ -1,0 +1,61 @@
+--- git status ---
+On branch main
+Your branch is up to date with 'mygithub/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+  (commit or discard the untracked or modified content in submodules)
+	modified:   Turtlebot/turtlebot3 (untracked content)
+	modified:   external/cyclonedds (untracked content)
+	modified:   external/unitree_rl_lab (modified content, untracked content)
+	modified:   turtlebot3_machine_learning (modified content)
+	modified:   unitree_sim_isaaclab-main/tasks/common_termination/base_termination_pick_place_cylinder.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.pinocchio-build/bindings/python/CMakeFiles/pinocchio_pywrap_casadi.dir/cmake_pch.hxx.gch
+	.pinocchio-build/bindings/python/CMakeFiles/pinocchio_pywrap_default.dir/cmake_pch.hxx.gch
+	Turtlebot/convert_urdf.py
+	Turtlebot/paper/
+	paper.aux
+	paper.fdb_latexmk
+	paper.fls
+	paper.out
+	unitree_rl_mjlab-main.zip
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/external/unitree_rl_lab b/external/unitree_rl_lab
+--- a/external/unitree_rl_lab
++++ b/external/unitree_rl_lab
+@@ -1 +1 @@
+-Subproject commit 4960b84732b0c2ec593dccbfe963fda1bcd7b1e3
++Subproject commit 4960b84732b0c2ec593dccbfe963fda1bcd7b1e3-dirty
+diff --git a/turtlebot3_machine_learning b/turtlebot3_machine_learning
+--- a/turtlebot3_machine_learning
++++ b/turtlebot3_machine_learning
+@@ -1 +1 @@
+-Subproject commit 67f5ccfcaeeed47852194d2aba02d01ad35947eb
++Subproject commit 67f5ccfcaeeed47852194d2aba02d01ad35947eb-dirty
+diff --git a/unitree_sim_isaaclab-main/tasks/common_termination/base_termination_pick_place_cylinder.py b/unitree_sim_isaaclab-main/tasks/common_termination/base_termination_pick_place_cylinder.py
+index a96870ebd19..deeaa9318a0 100644
+--- a/unitree_sim_isaaclab-main/tasks/common_termination/base_termination_pick_place_cylinder.py
++++ b/unitree_sim_isaaclab-main/tasks/common_termination/base_termination_pick_place_cylinder.py
+@@ -31,10 +31,10 @@ def reset_object_estimate(
+     wheel_x = object.data.root_pos_w[:, 0]         # x position
+     wheel_y = object.data.root_pos_w[:, 1]        # y position
+     wheel_height = object.data.root_pos_w[:, 2]   # z position (height)
+-    done_x = (wheel_x < max_x) and  (wheel_x > min_x)
+-    done_y = (wheel_y < max_y) and (wheel_y > min_y)
++    done_x = (wheel_x < max_x) & (wheel_x > min_x)
++    done_y = (wheel_y < max_y) & (wheel_y > min_y)
+     done_height = (wheel_height > min_height)
+-    done = done_x and done_y and done_height
++    done = done_x & done_y & done_height
+ 
+     
+-    return not done
++    return ~done

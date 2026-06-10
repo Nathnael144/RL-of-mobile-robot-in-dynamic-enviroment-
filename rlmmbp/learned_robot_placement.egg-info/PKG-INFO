@@ -1,0 +1,18 @@
+Metadata-Version: 2.4
+Name: learned_robot_placement
+Version: 1.0.0
+Summary: RL environments for robot learning for the tiago robot in NVIDIA Isaac Sim. Adapted from omniisaacgymenvs (https://github.com/NVIDIA-Omniverse/OmniIsaacGymEnvs)
+Author: Snehal Jauhri
+Keywords: robotics,rl
+Classifier: Natural Language :: English
+Classifier: Programming Language :: Python :: 3.7, 3.8
+License-File: LICENSE.txt
+Requires-Dist: protobuf==3.20.1
+Requires-Dist: omegaconf==2.1.1
+Requires-Dist: hydra-core==1.1.1
+Dynamic: author
+Dynamic: classifier
+Dynamic: keywords
+Dynamic: license-file
+Dynamic: requires-dist
+Dynamic: summary

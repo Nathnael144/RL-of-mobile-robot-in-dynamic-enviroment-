@@ -1,0 +1,1279 @@
+--- git status ---
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   Turtlebot/turtlebot3_isaaclab/config/robot_cfg.py
+	modified:   Turtlebot/turtlebot3_isaaclab/mdp/observations.py
+	modified:   Turtlebot/turtlebot3_isaaclab/run_stage2.py
+	modified:   Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
+	modified:   source/isaaclab/isaaclab/controllers/pink_ik/pink_kinematics_configuration.py
+	modified:   source/isaaclab/isaaclab/devices/openxr/xr_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/__init__.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_base_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_pink_ik_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/__init__.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/observations.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_base_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_pink_ik_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_waist_enabled_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_unitree_g1_inspire_hand_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/__init__.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/place_toy2box_rmp_rel_env_cfg.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/mdp/__init__.py
+	modified:   source/isaaclab_tasks/isaaclab_tasks/utils/hydra.py
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.casadi-build/
+	.casadi-install/
+	.casadi-src/
+	.eigenpy-build/
+	.eigenpy-install/
+	.eigenpy-src/
+	.pinocchio-build/
+	.pinocchio-install/
+	.pinocchio-src/
+	Mobile-Robot-Navigation-Using-Deep-Reinforcement-Learning-and-ROS/
+	Turtlebot/turtlebot3/
+	ark_unitree_g1-main/
+	external/
+	rlmmbp/
+	scripts/reinforcement_learning/rsl_rl/play_unitree.py
+	scripts/reinforcement_learning/rsl_rl/train_humanoid_pick_place.py
+	scripts/reinforcement_learning/rsl_rl/train_unitree.py
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/warehouse_box_arrange/
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/humanoid_warehouse_pickplace/
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/agents/__init__.py
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/agents/rsl_rl_ppo_cfg.py
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_pink_ik_rl_env_cfg.py
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/rewards.py
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_pink_ik_rl_env_cfg.py
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/agents/
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/mdp/rewards.py
+	source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/unitree_g1_table_clean/
+	turtlebot3_machine_learning/
+	unitree_rl_mjlab-main.zip
+	unitree_rl_mjlab-main/
+	unitree_sim_isaaclab-main/
+	xr_teleoperate-main/
+
+no changes added to commit (use "git add" and/or "git commit -a") 
+
+
+--- git diff ---
+diff --git a/Turtlebot/turtlebot3_isaaclab/config/robot_cfg.py b/Turtlebot/turtlebot3_isaaclab/config/robot_cfg.py
+index 90e2cc97cce..a17cf387240 100644
+--- a/Turtlebot/turtlebot3_isaaclab/config/robot_cfg.py
++++ b/Turtlebot/turtlebot3_isaaclab/config/robot_cfg.py
+@@ -2,8 +2,10 @@
+ # SPDX-License-Identifier: MIT
+ """TurtleBot3 Burger robot configuration for Isaac Lab.
+ 
+-Defines the ArticulationCfg for the TurtleBot3 Burger differential-drive robot
+-using the pre-converted USD file.
++Defines the ArticulationCfg for the TurtleBot3 Burger differential-drive robot.
++Uses a self-contained USD with physics parameters copied exactly from the
++original URDF converter output, plus simple geometric visual primitives for
++viewport visibility.  No composition arcs or external references.
+ """
+ 
+ from __future__ import annotations
+@@ -15,20 +17,18 @@ from isaaclab.actuators import ImplicitActuatorCfg
+ from isaaclab.assets import ArticulationCfg
+ 
+ # ---------------------------------------------------------------------------
+-# Path to the TurtleBot3 Burger USD file (pre-converted from URDF)
++# Path to the clean TurtleBot3 Burger USD
+ # ---------------------------------------------------------------------------
+ _THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+-_TURTLEBOT3_USD = os.path.join(
++TURTLEBOT3_USD_PATH: str = os.path.normpath(os.path.join(
+     _THIS_DIR,
+     os.pardir,
+     os.pardir,
+     "turtlebot3",
+     "turtlebot3_description",
+-    "urdf",
+-    "turtlebot3_burger",
+-    "turtlebot3_burger.usd",
+-)
+-TURTLEBOT3_USD_PATH: str = os.path.normpath(_TURTLEBOT3_USD)
++    "usd",
++    "turtlebot3_burger_fixed.usd",
++))
+ 
+ # ---------------------------------------------------------------------------
+ # Physical constants (from URDF)
+@@ -54,7 +54,6 @@ TURTLEBOT3_CFG = ArticulationCfg(
+         ),
+         articulation_props=sim_utils.ArticulationRootPropertiesCfg(
+             enabled_self_collisions=False,
+-            # Add 1 velocity iteration for more stable wheel dynamics at higher speed.
+             solver_position_iteration_count=4,
+             solver_velocity_iteration_count=1,
+             sleep_threshold=0.005,
+@@ -70,13 +69,12 @@ TURTLEBOT3_CFG = ArticulationCfg(
+         },
+     ),
+     actuators={
+-            "wheels": ImplicitActuatorCfg(
+-                joint_names_expr=["a__namespace_wheel_left_joint", "a__namespace_wheel_right_joint"],
+-                effort_limit_sim=10.0,  # Increased effort limit for reliable movement
+-                velocity_limit_sim=30.0,  # Increased velocity limit (rad/s)
+-                stiffness=0.0,  # Velocity control → no position stiffness
+-                # Lower damping (1–2) lets wheels reach target velocity faster.
+-                damping=1.5,
+-            ),
++        "wheels": ImplicitActuatorCfg(
++            joint_names_expr=["a__namespace_wheel_left_joint", "a__namespace_wheel_right_joint"],
++            effort_limit_sim=10.0,
++            velocity_limit_sim=30.0,
++            stiffness=0.0,      # Velocity control → no position stiffness
++            damping=1.5,
++        ),
+     },
+ )
+diff --git a/Turtlebot/turtlebot3_isaaclab/mdp/observations.py b/Turtlebot/turtlebot3_isaaclab/mdp/observations.py
+index 499759eb4a7..87b1db02cff 100644
+--- a/Turtlebot/turtlebot3_isaaclab/mdp/observations.py
++++ b/Turtlebot/turtlebot3_isaaclab/mdp/observations.py
+@@ -90,17 +90,20 @@ def goal_position_in_robot_frame(
+     return torch.stack([goal_body_x, goal_body_y], dim=-1)  # (N, 2)
+ 
+ 
+-def lidar_scan(env: ManagerBasedRLEnv, sensor_cfg: SceneEntityCfg = SceneEntityCfg("lidar")) -> torch.Tensor:
++def lidar_scan(env: ManagerBasedRLEnv, sensor_cfg: SceneEntityCfg = SceneEntityCfg("lidar"), max_distance: float = 3.5) -> torch.Tensor:
+     """Returns 1-D lidar range readings from a RayCaster sensor.  Shape: (N, num_rays).
+ 
+-    The output is the Euclidean distance per ray, clipped to [0, max_distance].
++    The output is the Euclidean distance per ray, clamped to [0, max_distance].
++    Rays that miss all geometry return max_distance (not inf).
+     """
+     sensor = env.scene[sensor_cfg.name]
+     # ray_hits_w is (N, num_rays, 3) — the world hit positions
+-    # For invalid (miss) hits, distance == max_distance
++    # For invalid (miss) hits, distance can be inf
+     hits = sensor.data.ray_hits_w  # (N, num_rays, 3)
+     origin = sensor.data.pos_w.unsqueeze(1)  # (N, 1, 3)
+     distances = torch.norm(hits - origin, dim=-1)  # (N, num_rays)
++    # Clamp to finite range so downstream MLP layers don't see inf
++    distances = distances.clamp(max=max_distance)
+     return distances
+ 
+ 
+diff --git a/Turtlebot/turtlebot3_isaaclab/run_stage2.py b/Turtlebot/turtlebot3_isaaclab/run_stage2.py
+index b8a59c0ce60..5e3da0b9ebc 100644
+--- a/Turtlebot/turtlebot3_isaaclab/run_stage2.py
++++ b/Turtlebot/turtlebot3_isaaclab/run_stage2.py
+@@ -73,6 +73,21 @@ _GOAL_MARKER_CFG = VisualizationMarkersCfg(
+ )
+ _goal_marker: VisualizationMarkers | None = None
+ 
++_ROBOT_MARKER_CFG = VisualizationMarkersCfg(
++    prim_path="/Visuals/RobotMarker",
++    markers={
++        "robot": sim_utils.SphereCfg(
++            radius=0.10,
++            visual_material=sim_utils.PreviewSurfaceCfg(
++                diffuse_color=(0.0, 0.75, 1.0),
++                emissive_color=(0.0, 0.2, 0.3),
++                opacity=0.9,
++            ),
++        ),
++    },
++)
++_robot_marker: VisualizationMarkers | None = None
++
+ 
+ # ---------------------------------------------------------------------------
+ # Helper: peel off gymnasium wrappers to reach the raw ManagerBasedRLEnv
+@@ -92,6 +107,9 @@ def _sample_goals(env) -> None:
+     global _goal_marker
+     base = _get_base(env)
+ 
++    if base.num_envs == 0:
++        return
++
+     goal = base.scene.env_origins[:, :2].clone()
+     goal[:, 0] += torch.empty(base.num_envs, device=base.device).uniform_(-2.0, 2.0)
+     goal[:, 1] += torch.empty(base.num_envs, device=base.device).uniform_(-2.0, 2.0)
+@@ -105,6 +123,19 @@ def _sample_goals(env) -> None:
+     _goal_marker.visualize(translations=torch.cat([goal, z], dim=-1))
+ 
+ 
++def _update_robot_marker(env) -> None:
++    """Update a bright marker at robot position for easy viewport tracking."""
++    global _robot_marker
++    base = _get_base(env)
++    if _robot_marker is None:
++        _robot_marker = VisualizationMarkers(_ROBOT_MARKER_CFG)
++    robot_pos = base.scene["robot"].data.root_pos_w[:, :3].clone()
++    if robot_pos.shape[0] == 0:
++        return  # No envs — nothing to visualize
++    robot_pos[:, 2] += 0.15
++    _robot_marker.visualize(translations=robot_pos)
++
++
+ # =========================================================================
+ # Verification mode
+ # =========================================================================
+@@ -112,6 +143,7 @@ def _sample_goals(env) -> None:
+ def run_verify(env) -> None:
+     base = _get_base(env)
+     _sample_goals(env)
++    _update_robot_marker(env)
+     action_dim = env.action_space.shape[-1]
+ 
+     for step in range(300):
+@@ -122,6 +154,7 @@ def run_verify(env) -> None:
+             actions[:, 0] = 0.5
+ 
+         obs, rew, term, trunc, info = env.step(actions)
++        _update_robot_marker(env)
+         if (term | trunc).any():
+             _sample_goals(env)
+ 
+@@ -142,7 +175,7 @@ def run_verify(env) -> None:
+ # Training mode — RSL-RL PPO
+ # =========================================================================
+ 
+-def run_train(env, max_iters: int) -> None:
++def run_train(env, max_iters: int, resume_ckpt: str | None = None) -> None:
+     try:
+         from rsl_rl.runners import OnPolicyRunner
+     except ImportError:
+@@ -168,8 +201,8 @@ def run_train(env, max_iters: int) -> None:
+     policy_cfg = {
+         "class_name": "ActorCritic",
+         "init_noise_std": 1.0,
+-        "actor_hidden_dims": [256, 256, 128],
+-        "critic_hidden_dims": [256, 256, 128],
++        "actor_hidden_dims": [128, 128],
++        "critic_hidden_dims": [128, 128],
+         "activation": "elu",
+     }
+     algorithm_cfg = {
+@@ -220,6 +253,14 @@ def run_train(env, max_iters: int) -> None:
+     rsl_env = _SafeWrapper(RslRlVecEnvWrapper(env))
+ 
+     runner = OnPolicyRunner(rsl_env, runner_cfg, log_dir="logs/stage2", device=base.device)
++
++    if resume_ckpt is not None:
++        if not os.path.isfile(resume_ckpt):
++            print(f"[Stage 2 — train] Resume checkpoint not found: {resume_ckpt}")
++            return
++        runner.load(resume_ckpt)
++        print(f"[Stage 2 — train] Resumed from checkpoint: {resume_ckpt}")
++
+     print(f"\n[Stage 2 — train] Starting PPO for {max_iters} iterations …\n")
+     runner.learn(num_learning_iterations=max_iters)
+     print("\n[Stage 2 — train] Training complete.\n")
+@@ -238,6 +279,7 @@ def run_eval(env, ckpt: str) -> None:
+ 
+     base = _get_base(env)
+     _sample_goals(env)
++    _update_robot_marker(env)
+ 
+     # Get one observation to infer the ActorCritic input structure.
+     obs, _ = env.reset()
+@@ -264,12 +306,22 @@ def run_eval(env, ckpt: str) -> None:
+     policy.load_state_dict(state["model_state_dict"])
+     policy.eval()
+ 
++    def _sanitize_obs(o):
++        """Replace NaN/inf in observations with 0, matching training wrapper."""
++        if isinstance(o, dict):
++            return {k: torch.nan_to_num(v, nan=0.0, posinf=0.0, neginf=0.0) for k, v in o.items()}
++        return torch.nan_to_num(o, nan=0.0, posinf=0.0, neginf=0.0)
++
++    obs = _sanitize_obs(obs)
++
+     for step in range(1000):
+         with torch.no_grad():
+             # ActorCritic expects the full observation TensorDict and uses
+             # obs_groups to select the "policy" keys internally.
+             actions = policy.act_inference(obs)
+         obs, rew, term, trunc, info = env.step(actions)
++        obs = _sanitize_obs(obs)
++        _update_robot_marker(env)
+         if (term | trunc).any():
+             _sample_goals(env)
+ 
+@@ -323,7 +375,7 @@ def main() -> None:
+     if args.mode == "verify":
+         run_verify(env)
+     elif args.mode == "train":
+-        run_train(env, args.max_iterations)
++        run_train(env, args.max_iterations, args.checkpoint)
+     elif args.mode == "eval":
+         if args.checkpoint is None:
+             print("ERROR: --checkpoint required for eval mode.")
+diff --git a/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py b/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
+index e1cd83d885f..6afa58459bb 100644
+--- a/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
++++ b/Turtlebot/turtlebot3_isaaclab/stages/stage2_static_env_cfg.py
+@@ -602,8 +602,8 @@ class Stage2EventsCfg:
+         params={
+             "asset_cfg": SceneEntityCfg("robot"),
+             # Always reset the robot back to the initial position at the origin.
+-            # z is taken from the robot's default root state (typically ~0.05 m).
+-            "pose_range": {"x": (0.0, 0.0), "y": (0.0, 0.0), "yaw": (0.0, 0.0)},
++            # Force a small z offset so the robot settles onto the ground plane.
++            "pose_range": {"x": (0.0, 0.0), "y": (0.0, 0.0), "z": (0.05, 0.05), "yaw": (0.0, 0.0)},
+             "velocity_range": {},
+         },
+     )
+diff --git a/source/isaaclab/isaaclab/controllers/pink_ik/pink_kinematics_configuration.py b/source/isaaclab/isaaclab/controllers/pink_ik/pink_kinematics_configuration.py
+index cd935390f0a..245757f20fa 100644
+--- a/source/isaaclab/isaaclab/controllers/pink_ik/pink_kinematics_configuration.py
++++ b/source/isaaclab/isaaclab/controllers/pink_ik/pink_kinematics_configuration.py
+@@ -57,23 +57,54 @@ class PinkKinematicsConfiguration(Configuration):
+         self._controlled_joint_names = controlled_joint_names
+ 
+         # Build robot model with all joints
+-        if mesh_path:
+-            self.robot_wrapper = RobotWrapper.BuildFromURDF(urdf_path, mesh_path)
+-        else:
+-            self.robot_wrapper = RobotWrapper.BuildFromURDF(urdf_path)
++        try:
++            if mesh_path:
++                self.robot_wrapper = RobotWrapper.BuildFromURDF(urdf_path, mesh_path)
++            else:
++                self.robot_wrapper = RobotWrapper.BuildFromURDF(urdf_path)
++        except ValueError as e:
++            # Pinocchio may fail when loading geometry if the generated mesh assets are empty/missing.
++            # Pink IK only requires kinematics; fall back to a geometry-free model in that case.
++            msg = str(e)
++            if "No meshes found" not in msg:
++                raise
++            model = pin.buildModelFromUrdf(urdf_path)
++            self.robot_wrapper = RobotWrapper(model)
+         self.full_model = self.robot_wrapper.model
+         self.full_data = self.robot_wrapper.data
+         self.full_q = self.robot_wrapper.q0
+ 
+-        # import pdb; pdb.set_trace()
+-        self._all_joint_names = self.full_model.names.tolist()[1:]
++        # Extract joint names from Pinocchio model.
++        # On some builds (notably some minimal pinocchio wheels), `model.names` isn't exposed to Python.
++        # In that case, we fall back to controlling only the provided joints and skip full-model bookkeeping.
++        self._has_full_model_joint_list = True
++        try:
++            self._all_joint_names = list(self.full_model.names)[1:]
++        except Exception:
++            self._has_full_model_joint_list = False
++            self._all_joint_names = list(self._controlled_joint_names)
+         # controlled_joint_indices: indices in all_joint_names for joints that are in controlled_joint_names,
+         # preserving all_joint_names order
+-        self._controlled_joint_indices = [
+-            idx for idx, joint_name in enumerate(self._all_joint_names) if joint_name in self._controlled_joint_names
+-        ]
++        if self._has_full_model_joint_list:
++            self._controlled_joint_indices = [
++                idx
++                for idx, joint_name in enumerate(self._all_joint_names)
++                if joint_name in self._controlled_joint_names
++            ]
++        else:
++            self._controlled_joint_indices = list(range(len(self._controlled_joint_names)))
+ 
+         # Build the reduced model with only the controlled joints
++        if not self._has_full_model_joint_list:
++            # We cannot build a reduced model without being able to enumerate all joints reliably.
++            self.controlled_model = self.full_model
++            self.controlled_data = self.full_data
++            self.controlled_q = self.full_q
++            super().__init__(
++                self.controlled_model, self.controlled_data, self.controlled_q, copy_data, forward_kinematics
++            )
++            return
++
+         joints_to_lock = []
+         for joint_name in self._all_joint_names:
+             if joint_name not in self._controlled_joint_names:
+@@ -101,6 +132,11 @@ class PinkKinematicsConfiguration(Configuration):
+         Args:
+             q: New configuration vector.
+         """
++        if not getattr(self, "_has_full_model_joint_list", True):
++            # Fallback mode: only maintain the kinematics state tracked by Pink/controlled model.
++            super().update(q if q is not None else None)
++            return
++
+         if q is not None and len(q) != len(self._all_joint_names):
+             raise ValueError("q must have the same length as the number of joints in the model")
+         if q is not None:
+diff --git a/source/isaaclab/isaaclab/devices/openxr/xr_cfg.py b/source/isaaclab/isaaclab/devices/openxr/xr_cfg.py
+index 1eaee292eae..511ab5fddb0 100644
+--- a/source/isaaclab/isaaclab/devices/openxr/xr_cfg.py
++++ b/source/isaaclab/isaaclab/devices/openxr/xr_cfg.py
+@@ -16,6 +16,14 @@ import numpy as np
+ from isaaclab.utils import configclass
+ 
+ 
++def default_anchor_rotation_custom_func(headpose: np.ndarray, primpose: np.ndarray) -> np.ndarray:
++    """Default CUSTOM anchor rotation function.
++
++    Returns an identity quaternion ([1, 0, 0, 0]) in ([w, x, y, z]) format.
++    """
++    return np.array([1, 0, 0, 0], dtype=np.float64)
++
++
+ class XrAnchorRotationMode(enum.Enum):
+     """Enumeration for XR anchor rotation modes."""
+ 
+@@ -80,9 +88,7 @@ class XrCfg:
+     Typical useful range: 0.3 – 1.5 seconds depending on runtime frame-rate and comfort.
+     """
+ 
+-    anchor_rotation_custom_func: Callable[[np.ndarray, np.ndarray], np.ndarray] = lambda headpose, primpose: np.array(
+-        [1, 0, 0, 0], dtype=np.float64
+-    )
++    anchor_rotation_custom_func: Callable[[np.ndarray, np.ndarray], np.ndarray] = default_anchor_rotation_custom_func
+     """Specifies the function to calculate the rotation of the XR anchor when anchor_rotation_mode is CUSTOM.
+ 
+     Args:
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
+index 72b01368b49..85cf1c30d56 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/locomanipulation/__init__.py
+@@ -7,3 +7,5 @@
+ """This sub-module contains the functions that are specific to the locomanipulation environments."""
+ 
+ from .tracking import *  # noqa
++from .pick_place import *  # noqa
++from .warehouse_box_arrange import *  # noqa
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/__init__.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/__init__.py
+index 7f2bd7d0f70..dc868a6215b 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/__init__.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/__init__.py
+@@ -7,11 +7,14 @@ import gymnasium as gym
+ 
+ from . import agents
+ 
++_RSL_RL_AGENT = f"{agents.__name__}.rsl_rl_ppo_cfg:PickPlaceManipulationPPORunnerCfg"
++
+ gym.register(
+     id="Isaac-PickPlace-GR1T2-Abs-v0",
+     entry_point="isaaclab.envs:ManagerBasedRLEnv",
+     kwargs={
+         "env_cfg_entry_point": f"{__name__}.pickplace_gr1t2_env_cfg:PickPlaceGR1T2EnvCfg",
++        "rsl_rl_cfg_entry_point": _RSL_RL_AGENT,
+         "robomimic_bc_cfg_entry_point": f"{agents.__name__}:robomimic/bc_rnn_low_dim.json",
+     },
+     disable_env_checker=True,
+@@ -27,6 +30,17 @@ gym.register(
+     disable_env_checker=True,
+ )
+ 
++gym.register(
++    id="Isaac-NutPour-GR1T2-Pink-IK-Abs-RL-v0",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.nutpour_gr1t2_pink_ik_rl_env_cfg:NutPourGR1T2PinkIKRLEnvCfg",
++        "rsl_rl_cfg_entry_point": _RSL_RL_AGENT,
++        "robomimic_bc_cfg_entry_point": f"{agents.__name__}:robomimic/bc_rnn_image_nut_pouring.json",
++    },
++    disable_env_checker=True,
++)
++
+ gym.register(
+     id="Isaac-ExhaustPipe-GR1T2-Pink-IK-Abs-v0",
+     entry_point="isaaclab.envs:ManagerBasedRLEnv",
+@@ -37,11 +51,23 @@ gym.register(
+     disable_env_checker=True,
+ )
+ 
++gym.register(
++    id="Isaac-ExhaustPipe-GR1T2-Pink-IK-Abs-RL-v0",
++    entry_point="isaaclab.envs:ManagerBasedRLEnv",
++    kwargs={
++        "env_cfg_entry_point": f"{__name__}.exhaustpipe_gr1t2_pink_ik_rl_env_cfg:ExhaustPipeGR1T2PinkIKRLEnvCfg",
++        "rsl_rl_cfg_entry_point": _RSL_RL_AGENT,
++        "robomimic_bc_cfg_entry_point": f"{agents.__name__}:robomimic/bc_rnn_image_exhaust_pipe.json",
++    },
++    disable_env_checker=True,
++)
++
+ gym.register(
+     id="Isaac-PickPlace-GR1T2-WaistEnabled-Abs-v0",
+     entry_point="isaaclab.envs:ManagerBasedRLEnv",
+     kwargs={
+         "env_cfg_entry_point": f"{__name__}.pickplace_gr1t2_waist_enabled_env_cfg:PickPlaceGR1T2WaistEnabledEnvCfg",
++        "rsl_rl_cfg_entry_point": _RSL_RL_AGENT,
+         "robomimic_bc_cfg_entry_point": f"{agents.__name__}:robomimic/bc_rnn_low_dim.json",
+     },
+     disable_env_checker=True,
+@@ -52,6 +78,7 @@ gym.register(
+     entry_point="isaaclab.envs:ManagerBasedRLEnv",
+     kwargs={
+         "env_cfg_entry_point": f"{__name__}.pickplace_unitree_g1_inspire_hand_env_cfg:PickPlaceG1InspireFTPEnvCfg",
++        "rsl_rl_cfg_entry_point": _RSL_RL_AGENT,
+         "robomimic_bc_cfg_entry_point": f"{agents.__name__}:robomimic/bc_rnn_low_dim.json",
+     },
+     disable_env_checker=True,
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_base_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_base_env_cfg.py
+index 6e14d2e1fdd..4fc003aa6cd 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_base_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_base_env_cfg.py
+@@ -17,6 +17,7 @@ from isaaclab.managers import ActionTermCfg, SceneEntityCfg
+ from isaaclab.managers import EventTermCfg as EventTerm
+ from isaaclab.managers import ObservationGroupCfg as ObsGroup
+ from isaaclab.managers import ObservationTermCfg as ObsTerm
++from isaaclab.managers import RewardTermCfg as RewTerm
+ from isaaclab.managers import TerminationTermCfg as DoneTerm
+ from isaaclab.scene import InteractiveSceneCfg
+ from isaaclab.sensors import CameraCfg
+@@ -209,6 +210,47 @@ class ObservationsCfg:
+     policy: PolicyCfg = PolicyCfg()
+ 
+ 
++@configclass
++class ObservationsStateOnlyCfg:
++    """Proprio + EE state only (no onboard camera), concatenated for RSL-RL MLP policies."""
++
++    @configclass
++    class PolicyCfg(ObsGroup):
++        """Observations for policy group with state values."""
++
++        actions = ObsTerm(func=mdp.last_action)
++        robot_joint_pos = ObsTerm(
++            func=base_mdp.joint_pos,
++            params={"asset_cfg": SceneEntityCfg("robot")},
++        )
++
++        left_eef_pos = ObsTerm(func=mdp.get_eef_pos, params={"link_name": "left_hand_roll_link"})
++        left_eef_quat = ObsTerm(func=mdp.get_eef_quat, params={"link_name": "left_hand_roll_link"})
++        right_eef_pos = ObsTerm(func=mdp.get_eef_pos, params={"link_name": "right_hand_roll_link"})
++        right_eef_quat = ObsTerm(func=mdp.get_eef_quat, params={"link_name": "right_hand_roll_link"})
++
++        hand_joint_state = ObsTerm(func=mdp.get_robot_joint_state, params={"joint_names": ["R_.*", "L_.*"]})
++        head_joint_state = ObsTerm(
++            func=mdp.get_robot_joint_state,
++            params={"joint_names": ["head_pitch_joint", "head_roll_joint", "head_yaw_joint"]},
++        )
++
++        def __post_init__(self):
++            self.enable_corruption = False
++            self.concatenate_terms = True
++
++    policy: PolicyCfg = PolicyCfg()
++
++
++@configclass
++class RewardsCfg:
++    """Shaped rewards for RSL-RL."""
++
++    progress = RewTerm(func=mdp.exhaust_pipe_shaping_reward, weight=2.0)
++    task_success = RewTerm(func=mdp.exhaust_pipe_success_reward, weight=100.0)
++    action_rate = RewTerm(func=mdp.action_rate_l2, weight=-1e-4)
++
++
+ @configclass
+ class TerminationsCfg:
+     """Termination terms for the MDP."""
+@@ -258,7 +300,7 @@ class ExhaustPipeGR1T2BaseEnvCfg(ManagerBasedRLEnvCfg):
+ 
+     # Unused managers
+     commands = None
+-    rewards = None
++    rewards: RewardsCfg = RewardsCfg()
+     curriculum = None
+ 
+     # Position of the XR anchor in the world frame
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_pink_ik_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_pink_ik_env_cfg.py
+index 66ebfcad8a1..2174b63a523 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_pink_ik_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/exhaustpipe_gr1t2_pink_ik_env_cfg.py
+@@ -3,7 +3,7 @@
+ #
+ # SPDX-License-Identifier: BSD-3-Clause
+ 
+-from pink.tasks import DampingTask, FrameTask
++from isaaclab.controllers.pink_ik.local_frame_task import LocalFrameTask
+ 
+ import carb
+ 
+@@ -84,23 +84,22 @@ class ExhaustPipeGR1T2PinkIKEnvCfg(ExhaustPipeGR1T2BaseEnvCfg):
+                 # Determines whether Pink IK solver will fail due to a joint limit violation
+                 fail_on_joint_limit_violation=False,
+                 variable_input_tasks=[
+-                    FrameTask(
++                    LocalFrameTask(
+                         "GR1T2_fourier_hand_6dof_left_hand_pitch_link",
++                        base_link_frame_name="base_link",
+                         position_cost=8.0,  # [cost] / [m]
+                         orientation_cost=1.0,  # [cost] / [rad]
+                         lm_damping=10,  # dampening for solver for step jumps
+                         gain=0.5,
+                     ),
+-                    FrameTask(
++                    LocalFrameTask(
+                         "GR1T2_fourier_hand_6dof_right_hand_pitch_link",
++                        base_link_frame_name="base_link",
+                         position_cost=8.0,  # [cost] / [m]
+                         orientation_cost=1.0,  # [cost] / [rad]
+                         lm_damping=10,  # dampening for solver for step jumps
+                         gain=0.5,
+                     ),
+-                    DampingTask(
+-                        cost=0.5,  # [cost] * [s] / [rad]
+-                    ),
+                     NullSpacePostureTask(
+                         cost=0.2,
+                         lm_damping=1,
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/__init__.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/__init__.py
+index 555bfb7cbe8..a1971e1ee63 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/__init__.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/__init__.py
+@@ -9,4 +9,5 @@ from isaaclab.envs.mdp import *  # noqa: F401, F403
+ 
+ from .observations import *  # noqa: F401, F403
+ from .pick_place_events import *  # noqa: F401, F403
++from .rewards import *  # noqa: F401, F403
+ from .terminations import *  # noqa: F401, F403
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/observations.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/observations.py
+index 01e52e73f24..8765cda25e1 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/observations.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/mdp/observations.py
+@@ -80,7 +80,6 @@ def get_robot_joint_state(
+ def get_all_robot_link_state(
+     env: ManagerBasedRLEnv,
+ ) -> torch.Tensor:
+-    body_pos_w = env.scene["robot"].data.body_link_state_w[:, :, :]
+-    all_robot_link_pos = body_pos_w
+-
+-    return all_robot_link_pos
++    """Flatten per-link link state to (num_envs, -1) for observation concatenation."""
++    body_link_state_w = env.scene["robot"].data.body_link_state_w
++    return body_link_state_w.reshape(env.num_envs, -1)
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_base_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_base_env_cfg.py
+index 01caf58a8af..3f23906af47 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_base_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_base_env_cfg.py
+@@ -17,6 +17,7 @@ from isaaclab.managers import ActionTermCfg, SceneEntityCfg
+ from isaaclab.managers import EventTermCfg as EventTerm
+ from isaaclab.managers import ObservationGroupCfg as ObsGroup
+ from isaaclab.managers import ObservationTermCfg as ObsTerm
++from isaaclab.managers import RewardTermCfg as RewTerm
+ from isaaclab.managers import TerminationTermCfg as DoneTerm
+ from isaaclab.scene import InteractiveSceneCfg
+ from isaaclab.sensors import CameraCfg
+@@ -230,6 +231,47 @@ class ObservationsCfg:
+     policy: PolicyCfg = PolicyCfg()
+ 
+ 
++@configclass
++class ObservationsStateOnlyCfg:
++    """Proprio + EE state only (no onboard camera), concatenated for RSL-RL MLP policies."""
++
++    @configclass
++    class PolicyCfg(ObsGroup):
++        """Observations for policy group with state values."""
++
++        actions = ObsTerm(func=mdp.last_action)
++        robot_joint_pos = ObsTerm(
++            func=base_mdp.joint_pos,
++            params={"asset_cfg": SceneEntityCfg("robot")},
++        )
++
++        left_eef_pos = ObsTerm(func=mdp.get_eef_pos, params={"link_name": "left_hand_roll_link"})
++        left_eef_quat = ObsTerm(func=mdp.get_eef_quat, params={"link_name": "left_hand_roll_link"})
++        right_eef_pos = ObsTerm(func=mdp.get_eef_pos, params={"link_name": "right_hand_roll_link"})
++        right_eef_quat = ObsTerm(func=mdp.get_eef_quat, params={"link_name": "right_hand_roll_link"})
++
++        hand_joint_state = ObsTerm(func=mdp.get_robot_joint_state, params={"joint_names": ["R_.*", "L_.*"]})
++        head_joint_state = ObsTerm(
++            func=mdp.get_robot_joint_state,
++            params={"joint_names": ["head_pitch_joint", "head_roll_joint", "head_yaw_joint"]},
++        )
++
++        def __post_init__(self):
++            self.enable_corruption = False
++            self.concatenate_terms = True
++
++    policy: PolicyCfg = PolicyCfg()
++
++
++@configclass
++class RewardsCfg:
++    """Shaped rewards for RSL-RL."""
++
++    progress = RewTerm(func=mdp.nut_pour_shaping_reward, weight=2.0)
++    task_success = RewTerm(func=mdp.nut_pour_success_reward, weight=100.0)
++    action_rate = RewTerm(func=mdp.action_rate_l2, weight=-1e-4)
++
++
+ @configclass
+ class TerminationsCfg:
+     """Termination terms for the MDP."""
+@@ -293,7 +335,7 @@ class NutPourGR1T2BaseEnvCfg(ManagerBasedRLEnvCfg):
+ 
+     # Unused managers
+     commands = None
+-    rewards = None
++    rewards: RewardsCfg = RewardsCfg()
+     curriculum = None
+ 
+     # Position of the XR anchor in the world frame
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_pink_ik_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_pink_ik_env_cfg.py
+index 818fba1fc80..b0e18aafb29 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_pink_ik_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/nutpour_gr1t2_pink_ik_env_cfg.py
+@@ -3,7 +3,7 @@
+ #
+ # SPDX-License-Identifier: BSD-3-Clause
+ 
+-from pink.tasks import DampingTask, FrameTask
++from isaaclab.controllers.pink_ik.local_frame_task import LocalFrameTask
+ 
+ import carb
+ 
+@@ -82,23 +82,22 @@ class NutPourGR1T2PinkIKEnvCfg(NutPourGR1T2BaseEnvCfg):
+                 # Determines whether Pink IK solver will fail due to a joint limit violation
+                 fail_on_joint_limit_violation=False,
+                 variable_input_tasks=[
+-                    FrameTask(
++                    LocalFrameTask(
+                         "GR1T2_fourier_hand_6dof_left_hand_pitch_link",
++                        base_link_frame_name="base_link",
+                         position_cost=8.0,  # [cost] / [m]
+                         orientation_cost=1.0,  # [cost] / [rad]
+                         lm_damping=10,  # dampening for solver for step jumps
+                         gain=0.5,
+                     ),
+-                    FrameTask(
++                    LocalFrameTask(
+                         "GR1T2_fourier_hand_6dof_right_hand_pitch_link",
++                        base_link_frame_name="base_link",
+                         position_cost=8.0,  # [cost] / [m]
+                         orientation_cost=1.0,  # [cost] / [rad]
+                         lm_damping=10,  # dampening for solver for step jumps
+                         gain=0.5,
+                     ),
+-                    DampingTask(
+-                        cost=0.5,  # [cost] * [s] / [rad]
+-                    ),
+                     NullSpacePostureTask(
+                         cost=0.2,
+                         lm_damping=1,
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_env_cfg.py
+index ba6c5d38513..6fbbd5d014b 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_env_cfg.py
+@@ -6,23 +6,22 @@
+ import tempfile
+ 
+ import torch
+-from pink.tasks import DampingTask, FrameTask
++from isaaclab.controllers.pink_ik.local_frame_task import LocalFrameTask
+ 
+ import carb
+ 
+-import isaaclab.controllers.utils as ControllerUtils
+ import isaaclab.envs.mdp as base_mdp
+ import isaaclab.sim as sim_utils
+ from isaaclab.assets import ArticulationCfg, AssetBaseCfg, RigidObjectCfg
+-from isaaclab.controllers.pink_ik import NullSpacePostureTask, PinkIKControllerCfg
++from isaaclab.envs.mdp.actions.actions_cfg import JointPositionActionCfg
+ from isaaclab.devices.device_base import DevicesCfg
+ from isaaclab.devices.openxr import ManusViveCfg, OpenXRDeviceCfg, XrCfg
+ from isaaclab.devices.openxr.retargeters.humanoid.fourier.gr1t2_retargeter import GR1T2RetargeterCfg
+ from isaaclab.envs import ManagerBasedRLEnvCfg
+-from isaaclab.envs.mdp.actions.pink_actions_cfg import PinkInverseKinematicsActionCfg
+ from isaaclab.managers import EventTermCfg as EventTerm
+ from isaaclab.managers import ObservationGroupCfg as ObsGroup
+ from isaaclab.managers import ObservationTermCfg as ObsTerm
++from isaaclab.managers import RewardTermCfg as RewTerm
+ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.managers import TerminationTermCfg as DoneTerm
+ from isaaclab.scene import InteractiveSceneCfg
+@@ -118,106 +117,29 @@ class ObjectTableSceneCfg(InteractiveSceneCfg):
+ class ActionsCfg:
+     """Action specifications for the MDP."""
+ 
+-    upper_body_ik = PinkInverseKinematicsActionCfg(
+-        pink_controlled_joint_names=[
+-            "left_shoulder_pitch_joint",
+-            "left_shoulder_roll_joint",
+-            "left_shoulder_yaw_joint",
+-            "left_elbow_pitch_joint",
+-            "left_wrist_yaw_joint",
+-            "left_wrist_roll_joint",
+-            "left_wrist_pitch_joint",
+-            "right_shoulder_pitch_joint",
+-            "right_shoulder_roll_joint",
+-            "right_shoulder_yaw_joint",
+-            "right_elbow_pitch_joint",
+-            "right_wrist_yaw_joint",
+-            "right_wrist_roll_joint",
+-            "right_wrist_pitch_joint",
+-        ],
+-        hand_joint_names=[
+-            "L_index_proximal_joint",
+-            "L_middle_proximal_joint",
+-            "L_pinky_proximal_joint",
+-            "L_ring_proximal_joint",
+-            "L_thumb_proximal_yaw_joint",
+-            "R_index_proximal_joint",
+-            "R_middle_proximal_joint",
+-            "R_pinky_proximal_joint",
+-            "R_ring_proximal_joint",
+-            "R_thumb_proximal_yaw_joint",
+-            "L_index_intermediate_joint",
+-            "L_middle_intermediate_joint",
+-            "L_pinky_intermediate_joint",
+-            "L_ring_intermediate_joint",
+-            "L_thumb_proximal_pitch_joint",
+-            "R_index_intermediate_joint",
+-            "R_middle_intermediate_joint",
+-            "R_pinky_intermediate_joint",
+-            "R_ring_intermediate_joint",
+-            "R_thumb_proximal_pitch_joint",
+-            "L_thumb_distal_joint",
+-            "R_thumb_distal_joint",
++    # NOTE: We intentionally avoid Pink IK here because the Isaac Sim bundled pinocchio bindings
++    # can be missing converters required by Pink (std::vector<bool>, std::vector<string>, etc.).
++    # Joint-space control is sufficient for starting RL training.
++    upper_body_joint_pos = JointPositionActionCfg(
++        asset_name="robot",
++        joint_names=[
++            "waist_.*_joint",
++            "left_shoulder_.*_joint",
++            "left_elbow_.*_joint",
++            "left_wrist_.*_joint",
++            "right_shoulder_.*_joint",
++            "right_elbow_.*_joint",
++            "right_wrist_.*_joint",
+         ],
+-        target_eef_link_names={
+-            "left_wrist": "left_hand_pitch_link",
+-            "right_wrist": "right_hand_pitch_link",
+-        },
+-        # the robot in the sim scene we are controlling
++        scale=0.25,
++        use_default_offset=True,
++    )
++
++    hand_joint_pos = JointPositionActionCfg(
+         asset_name="robot",
+-        # Configuration for the IK controller
+-        # The frames names are the ones present in the URDF file
+-        # The urdf has to be generated from the USD that is being used in the scene
+-        controller=PinkIKControllerCfg(
+-            articulation_name="robot",
+-            base_link_name="base_link",
+-            num_hand_joints=22,
+-            show_ik_warnings=False,
+-            # Determines whether Pink IK solver will fail due to a joint limit violation
+-            fail_on_joint_limit_violation=False,
+-            variable_input_tasks=[
+-                FrameTask(
+-                    "GR1T2_fourier_hand_6dof_left_hand_pitch_link",
+-                    position_cost=8.0,  # [cost] / [m]
+-                    orientation_cost=1.0,  # [cost] / [rad]
+-                    lm_damping=12,  # dampening for solver for step jumps
+-                    gain=0.5,
+-                ),
+-                FrameTask(
+-                    "GR1T2_fourier_hand_6dof_right_hand_pitch_link",
+-                    position_cost=8.0,  # [cost] / [m]
+-                    orientation_cost=1.0,  # [cost] / [rad]
+-                    lm_damping=12,  # dampening for solver for step jumps
+-                    gain=0.5,
+-                ),
+-                DampingTask(
+-                    cost=0.5,  # [cost] * [s] / [rad]
+-                ),
+-                NullSpacePostureTask(
+-                    cost=0.5,
+-                    lm_damping=1,
+-                    controlled_frames=[
+-                        "GR1T2_fourier_hand_6dof_left_hand_pitch_link",
+-                        "GR1T2_fourier_hand_6dof_right_hand_pitch_link",
+-                    ],
+-                    controlled_joints=[
+-                        "left_shoulder_pitch_joint",
+-                        "left_shoulder_roll_joint",
+-                        "left_shoulder_yaw_joint",
+-                        "left_elbow_pitch_joint",
+-                        "right_shoulder_pitch_joint",
+-                        "right_shoulder_roll_joint",
+-                        "right_shoulder_yaw_joint",
+-                        "right_elbow_pitch_joint",
+-                        "waist_yaw_joint",
+-                        "waist_pitch_joint",
+-                        "waist_roll_joint",
+-                    ],
+-                ),
+-            ],
+-            fixed_input_tasks=[],
+-            xr_enabled=bool(carb.settings.get_settings().get("/app/xr/enabled")),
+-        ),
++        joint_names=["R_.*", "L_.*"],
++        scale=0.35,
++        use_default_offset=True,
+     )
+ 
+ 
+@@ -258,12 +180,44 @@ class ObservationsCfg:
+ 
+         def __post_init__(self):
+             self.enable_corruption = False
+-            self.concatenate_terms = False
++            self.concatenate_terms = True
+ 
+     # observation groups
+     policy: PolicyCfg = PolicyCfg()
+ 
+ 
++@configclass
++class RewardsCfg:
++    """Shaped rewards for RSL-RL (also harmless for teleop / logging)."""
++
++    reach_shape = RewTerm(
++        func=mdp.object_right_eef_distance_exp,
++        params={"eef_link_name": "right_hand_roll_link", "std": 0.30},
++        weight=2.0,
++    )
++    place_xy = RewTerm(
++        func=mdp.object_in_target_xy_exp,
++        params={"target_xy": (0.625, 0.475), "std": 0.25},
++        weight=3.0,
++    )
++    object_still = RewTerm(
++        func=mdp.object_speed_exp,
++        params={"std": 0.35},
++        weight=1.0,
++    )
++    wrist_retract = RewTerm(
++        func=mdp.wrist_retract_exp,
++        params={"link_name": "right_hand_roll_link", "target_max_x": 0.26, "std": 0.12},
++        weight=1.0,
++    )
++    task_success = RewTerm(
++        func=mdp.pick_place_success_reward,
++        params={"task_link_name": "right_hand_roll_link"},
++        weight=100.0,
++    )
++    action_rate = RewTerm(func=mdp.action_rate_l2, weight=-1e-5)
++
++
+ @configclass
+ class TerminationsCfg:
+     """Termination terms for the MDP."""
+@@ -312,7 +266,7 @@ class PickPlaceGR1T2EnvCfg(ManagerBasedRLEnvCfg):
+ 
+     # Unused managers
+     commands = None
+-    rewards = None
++    rewards: RewardsCfg = RewardsCfg()
+     curriculum = None
+ 
+     # Position of the XR anchor in the world frame
+@@ -380,15 +334,6 @@ class PickPlaceGR1T2EnvCfg(ManagerBasedRLEnvCfg):
+         self.sim.dt = 1 / 120  # 120Hz
+         self.sim.render_interval = 2
+ 
+-        # Convert USD to URDF and change revolute joints to fixed
+-        temp_urdf_output_path, temp_urdf_meshes_output_path = ControllerUtils.convert_usd_to_urdf(
+-            self.scene.robot.spawn.usd_path, self.temp_urdf_dir, force_conversion=True
+-        )
+-
+-        # Set the URDF and mesh paths for the IK controller
+-        self.actions.upper_body_ik.controller.urdf_path = temp_urdf_output_path
+-        self.actions.upper_body_ik.controller.mesh_path = temp_urdf_meshes_output_path
+-
+         self.teleop_devices = DevicesCfg(
+             devices={
+                 "handtracking": OpenXRDeviceCfg(
+@@ -398,7 +343,7 @@ class PickPlaceGR1T2EnvCfg(ManagerBasedRLEnvCfg):
+                             # number of joints in both hands
+                             num_open_xr_hand_joints=2 * self.NUM_OPENXR_HAND_JOINTS,
+                             sim_device=self.sim.device,
+-                            hand_joint_names=self.actions.upper_body_ik.hand_joint_names,
++                            hand_joint_names=[],
+                         ),
+                     ],
+                     sim_device=self.sim.device,
+@@ -410,7 +355,7 @@ class PickPlaceGR1T2EnvCfg(ManagerBasedRLEnvCfg):
+                             enable_visualization=True,
+                             num_open_xr_hand_joints=2 * 26,
+                             sim_device=self.sim.device,
+-                            hand_joint_names=self.actions.upper_body_ik.hand_joint_names,
++                            hand_joint_names=[],
+                         ),
+                     ],
+                     sim_device=self.sim.device,
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_waist_enabled_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_waist_enabled_env_cfg.py
+index 23ed8d984bc..0ac75b545a1 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_waist_enabled_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_gr1t2_waist_enabled_env_cfg.py
+@@ -12,7 +12,14 @@ from isaaclab.devices.openxr.retargeters.humanoid.fourier.gr1t2_retargeter impor
+ from isaaclab.envs import ManagerBasedRLEnvCfg
+ from isaaclab.utils import configclass
+ 
+-from .pickplace_gr1t2_env_cfg import ActionsCfg, EventCfg, ObjectTableSceneCfg, ObservationsCfg, TerminationsCfg
++from .pickplace_gr1t2_env_cfg import (
++    ActionsCfg,
++    EventCfg,
++    ObjectTableSceneCfg,
++    ObservationsCfg,
++    RewardsCfg,
++    TerminationsCfg,
++)
+ 
+ 
+ @configclass
+@@ -30,7 +37,7 @@ class PickPlaceGR1T2WaistEnabledEnvCfg(ManagerBasedRLEnvCfg):
+ 
+     # Unused managers
+     commands = None
+-    rewards = None
++    rewards: RewardsCfg = RewardsCfg()
+     curriculum = None
+ 
+     # Position of the XR anchor in the world frame
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_unitree_g1_inspire_hand_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_unitree_g1_inspire_hand_env_cfg.py
+index 85af79e7fb1..7fe3fd419a3 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_unitree_g1_inspire_hand_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/pick_place/pickplace_unitree_g1_inspire_hand_env_cfg.py
+@@ -5,7 +5,7 @@
+ import tempfile
+ 
+ import torch
+-from pink.tasks import FrameTask
++from isaaclab.controllers.pink_ik.local_frame_task import LocalFrameTask
+ 
+ import carb
+ 
+@@ -22,6 +22,7 @@ from isaaclab.envs.mdp.actions.pink_actions_cfg import PinkInverseKinematicsActi
+ from isaaclab.managers import EventTermCfg as EventTerm
+ from isaaclab.managers import ObservationGroupCfg as ObsGroup
+ from isaaclab.managers import ObservationTermCfg as ObsTerm
++from isaaclab.managers import RewardTermCfg as RewTerm
+ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.managers import TerminationTermCfg as DoneTerm
+ from isaaclab.scene import InteractiveSceneCfg
+@@ -174,15 +175,17 @@ class ActionsCfg:
+             show_ik_warnings=False,
+             fail_on_joint_limit_violation=False,
+             variable_input_tasks=[
+-                FrameTask(
++                LocalFrameTask(
+                     "g1_29dof_rev_1_0_left_wrist_yaw_link",
++                    base_link_frame_name="pelvis",
+                     position_cost=8.0,  # [cost] / [m]
+                     orientation_cost=2.0,  # [cost] / [rad]
+                     lm_damping=10,  # dampening for solver for step jumps
+                     gain=0.5,
+                 ),
+-                FrameTask(
++                LocalFrameTask(
+                     "g1_29dof_rev_1_0_right_wrist_yaw_link",
++                    base_link_frame_name="pelvis",
+                     position_cost=8.0,  # [cost] / [m]
+                     orientation_cost=2.0,  # [cost] / [rad]
+                     lm_damping=10,  # dampening for solver for step jumps
+@@ -249,12 +252,29 @@ class ObservationsCfg:
+ 
+         def __post_init__(self):
+             self.enable_corruption = False
+-            self.concatenate_terms = False
++            self.concatenate_terms = True
+ 
+     # observation groups
+     policy: PolicyCfg = PolicyCfg()
+ 
+ 
++@configclass
++class RewardsCfg:
++    """Shaped rewards for RSL-RL (also harmless for teleop / logging)."""
++
++    reach_shape = RewTerm(
++        func=mdp.object_right_eef_distance_exp,
++        params={"eef_link_name": "right_wrist_yaw_link", "std": 0.12},
++        weight=1.0,
++    )
++    task_success = RewTerm(
++        func=mdp.pick_place_success_reward,
++        params={"task_link_name": "right_wrist_yaw_link"},
++        weight=50.0,
++    )
++    action_rate = RewTerm(func=mdp.action_rate_l2, weight=-1e-4)
++
++
+ @configclass
+ class TerminationsCfg:
+     """Termination terms for the MDP."""
+@@ -303,7 +323,7 @@ class PickPlaceG1InspireFTPEnvCfg(ManagerBasedRLEnvCfg):
+ 
+     # Unused managers
+     commands = None
+-    rewards = None
++    rewards: RewardsCfg = RewardsCfg()
+     curriculum = None
+ 
+     # Position of the XR anchor in the world frame
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/__init__.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/__init__.py
+index 7b99bd4a5d3..76feb02f841 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/__init__.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/__init__.py
+@@ -5,6 +5,8 @@
+ 
+ import gymnasium as gym
+ 
++from . import agents
++
+ ##
+ # Register Gym environments.
+ ##
+@@ -17,6 +19,7 @@ gym.register(
+     entry_point="isaaclab.envs:ManagerBasedRLEnv",
+     kwargs={
+         "env_cfg_entry_point": f"{__name__}.place_toy2box_rmp_rel_env_cfg:RmpFlowAgibotPlaceToy2BoxEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:PlaceAgibotPPORunnerCfg",
+     },
+     disable_env_checker=True,
+ )
+@@ -29,6 +32,7 @@ gym.register(
+     entry_point="isaaclab.envs:ManagerBasedRLEnv",
+     kwargs={
+         "env_cfg_entry_point": f"{__name__}.place_upright_mug_rmp_rel_env_cfg:RmpFlowAgibotPlaceUprightMugEnvCfg",
++        "rsl_rl_cfg_entry_point": f"{agents.__name__}.rsl_rl_ppo_cfg:PlaceAgibotPPORunnerCfg",
+     },
+     disable_env_checker=True,
+ )
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/place_toy2box_rmp_rel_env_cfg.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/place_toy2box_rmp_rel_env_cfg.py
+index ffe842b0202..f634fd4546f 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/place_toy2box_rmp_rel_env_cfg.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/config/agibot/place_toy2box_rmp_rel_env_cfg.py
+@@ -15,6 +15,7 @@ from isaaclab.envs.mdp.actions.rmpflow_actions_cfg import RMPFlowActionCfg
+ from isaaclab.managers import EventTermCfg as EventTerm
+ from isaaclab.managers import ObservationGroupCfg as ObsGroup
+ from isaaclab.managers import ObservationTermCfg as ObsTerm
++from isaaclab.managers import RewardTermCfg as RewTerm
+ from isaaclab.managers import SceneEntityCfg
+ from isaaclab.managers import TerminationTermCfg as DoneTerm
+ from isaaclab.sensors import ContactSensorCfg, FrameTransformerCfg
+@@ -112,7 +113,8 @@ class ObservationsCfg:
+ 
+         def __post_init__(self):
+             self.enable_corruption = False
+-            self.concatenate_terms = False
++            # RSL-RL ActorCritic requires 1D (vector) observations.
++            self.concatenate_terms = True
+ 
+     @configclass
+     class SubtaskCfg(ObsGroup):
+@@ -169,6 +171,52 @@ class TerminationsCfg:
+     )
+ 
+ 
++@configclass
++class RewardsCfg:
++    """Reward terms for RL training (Toy2Box)."""
++
++    # Reach end-effector toward toy
++    reach_toy = RewTerm(
++        func=place_mdp.ee_to_object_distance_exp,
++        weight=1.0,
++        params={
++            "ee_frame_cfg": SceneEntityCfg("ee_frame"),
++            "object_cfg": SceneEntityCfg("toy_truck"),
++            "std": 0.20,
++        },
++    )
++
++    # Encourage grasp (uses pose+contact/gripper heuristics in object_grasped)
++    grasped = RewTerm(
++        func=place_mdp.object_grasped,
++        weight=2.0,
++        params={
++            "robot_cfg": SceneEntityCfg("robot"),
++            "ee_frame_cfg": SceneEntityCfg("ee_frame"),
++            "object_cfg": SceneEntityCfg("toy_truck"),
++            "diff_threshold": 0.06,
++            "force_threshold": 1.0,
++        },
++    )
++
++    # Move toy toward box (XY)
++    toy_to_box_xy = RewTerm(
++        func=place_mdp.object_a_to_object_b_xy_exp,
++        weight=4.0,
++        params={"object_a_cfg": SceneEntityCfg("toy_truck"), "object_b_cfg": SceneEntityCfg("box"), "std": 0.25},
++    )
++
++    # Sparse terminal success bonus (same predicate as termination)
++    success = RewTerm(
++        func=place_mdp.toy2box_success,
++        weight=100.0,
++        params={"robot_cfg": SceneEntityCfg("robot"), "toy_cfg": SceneEntityCfg("toy_truck"), "box_cfg": SceneEntityCfg("box")},
++    )
++
++    # Regularize actions slightly
++    action_rate = RewTerm(func=mdp.action_rate_l2, weight=-1.0e-5)
++
++
+ @configclass
+ class PlaceToy2BoxEnvCfg(ManagerBasedRLEnvCfg):
+     """Configuration for the stacking environment."""
+@@ -183,7 +231,7 @@ class PlaceToy2BoxEnvCfg(ManagerBasedRLEnvCfg):
+ 
+     # Unused managers
+     commands = None
+-    rewards = None
++    rewards: RewardsCfg = RewardsCfg()
+     events = None
+     curriculum = None
+ 
+@@ -315,14 +363,9 @@ class RmpFlowAgibotPlaceToy2BoxEnvCfg(PlaceToy2BoxEnvCfg):
+             ],
+         )
+ 
+-        # add contact force sensor for grasped checking
+-        self.scene.contact_grasp = ContactSensorCfg(
+-            prim_path="{ENV_REGEX_NS}/Robot/right_.*_Pad_Link",
+-            update_period=0.05,
+-            history_length=6,
+-            debug_vis=True,
+-            filter_prim_paths_expr=["{ENV_REGEX_NS}/ToyTruck"],
+-        )
++        # NOTE: Disable contact sensor by default for RL training stability across many envs.
++        # The grasp predicate in `place_mdp.object_grasped` will fall back to pose-diff + gripper state.
++        self.scene.contact_grasp = None
+ 
+         self.teleop_devices = DevicesCfg(
+             devices={
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/mdp/__init__.py b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/mdp/__init__.py
+index 41f76fcdb1b..28e7d206d20 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/mdp/__init__.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/manager_based/manipulation/place/mdp/__init__.py
+@@ -8,4 +8,5 @@
+ from isaaclab.envs.mdp import *  # noqa: F401, F403
+ 
+ from .observations import *  # noqa: F401, F403
++from .rewards import *  # noqa: F401, F403
+ from .terminations import *  # noqa: F401, F403
+diff --git a/source/isaaclab_tasks/isaaclab_tasks/utils/hydra.py b/source/isaaclab_tasks/isaaclab_tasks/utils/hydra.py
+index 525b425917f..7f862c50f70 100644
+--- a/source/isaaclab_tasks/isaaclab_tasks/utils/hydra.py
++++ b/source/isaaclab_tasks/isaaclab_tasks/utils/hydra.py
+@@ -55,7 +55,9 @@ def register_task_to_hydra(
+     # replace slices with strings because OmegaConf does not support slices
+     cfg_dict = replace_slices_with_strings(cfg_dict)
+     # store the configuration to Hydra
+-    ConfigStore.instance().store(name=task_name, node=cfg_dict)
++    # NOTE: Some configs (e.g. Pink IK tasks) may contain non-primitive Python objects
++    # (like numpy arrays). We allow objects in the OmegaConf node so Hydra can store them.
++    ConfigStore.instance().store(name=task_name, node=OmegaConf.create(cfg_dict, flags={"allow_objects": True}))
+     return env_cfg, agent_cfg
+ 
+ 
